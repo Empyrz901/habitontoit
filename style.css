@@ -1,4 +1,4 @@
-﻿*{box-sizing:border-box}
+*{box-sizing:border-box}
 :root{--ink:#073e43;--sun:#ffca43;--pad:max(6vw,(100vw - 1290px)/2)}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font:16px/1.55 Arial,sans-serif}
@@ -25,7 +25,7 @@ p{font-size:18px;max-width:510px;margin:0 0 32px}
 #accueil p{font-size:clamp(18px,1.4vw,22px);max-width:26em}
 .actions{gap:32px;flex-wrap:wrap}
 .quote{background:var(--sun);color:#082f33;padding:17px 26px}
-.quote:after{content:"↗";font-size:22px;line-height:1;margin-left:6px}
+.quote:after{content:"\2197 ";font-size:22px;line-height:1;margin-left:6px}
 .quote:hover{background:#ffda78}
 .actions span{font-size:22px;margin-left:6px}
 aside{padding:38px var(--pad);background:#f5f7f2}

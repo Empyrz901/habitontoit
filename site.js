@@ -1,4 +1,4 @@
-﻿const get = id => document.getElementById(id)
+const get = id => document.getElementById(id)
 const nav = document.querySelector('nav')
 get('menu').onclick = () => {
   get('menu').setAttribute('aria-expanded', nav.classList.toggle('open'))
@@ -11,10 +11,10 @@ nav.onclick = () => {
 const photos = [
   [5, 'Panneaux sur toiture en tuiles'],
   [3, 'Installation sur toit plat'],
-  [2, 'Maison à deux pans'],
+  [2, 'Maison \u00e0 deux pans'],
   [6, 'Panneaux au-dessus du balcon'],
-  [7, 'Onduleur et protections électriques'],
-  [8, 'Tableau électrique']
+  [7, 'Onduleur et protections \u00e9lectriques'],
+  [8, 'Tableau \u00e9lectrique']
 ]
 let current = 0
 function slide(step) {
@@ -69,16 +69,16 @@ function reviewCard(review) {
   date.dateTime = review.date
   date.textContent = dateFormat.format(new Date(review.date))
   const stars = card.querySelector('.stars')
-  stars.textContent = '★'.repeat(review.stars) + '☆'.repeat(5 - review.stars)
+  stars.textContent = '\u2605'.repeat(review.stars) + '\u2606'.repeat(5 - review.stars)
   stars.setAttribute('aria-label', review.stars + ' sur 5')
   card.querySelector('p').textContent = decodeText(review.body)
   return card
 }
 
-// Les commits automatisés ne relancent pas forcément la publication de Pages.
-const feed = 'https://raw.githubusercontent.com/Empyrz901/habitontoit/main/reviews.json'
+// Les commits automatis\u00e9s ne relancent pas forc\u00e9ment la publication de Pages.
+const feed = 'https://raw.githubusercontent.com/Empyrz901/habitontoit/main/reviews.json?v=2'
 async function refreshReviews() {
-  for (const url of [feed, 'reviews.json']) {
+  for (const url of [feed, 'reviews.json?v=2']) {
     try {
       const response = await fetch(url, {signal: AbortSignal.timeout(6000)})
       if (!response.ok) continue
@@ -92,7 +92,7 @@ async function refreshReviews() {
       setPlayback(playing)
       return
     } catch {
-      // Conserver les fiches affichées si les deux sources sont indisponibles.
+      // Conserver les fiches affich\u00e9es si les deux sources sont indisponibles.
     }
   }
 }
@@ -112,8 +112,8 @@ get('forwardReview').onclick = () => {
 const dialog = document.querySelector('dialog')
 function prepare() {
   const town = get('town').value.trim()
-  const location = town ? ' à ' + town : ''
-  const message = 'Bonjour, je souhaite un devis pour mon projet « ' + get('project').value + ' »' + location + '. Pouvez-vous me rappeler ? Merci.'
+  const location = town ? ' \u00e0 ' + town : ''
+  const message = 'Bonjour, je souhaite un devis pour mon projet \u00ab ' + get('project').value + ' \u00bb' + location + '. Pouvez-vous me rappeler ? Merci.'
   get('message').value = message
   get('sms').href = 'sms:+33648042171?body=' + encodeURIComponent(message)
   get('copy').textContent = 'Copier le texte'
@@ -131,9 +131,9 @@ get('close').onclick = () => dialog.close()
 get('copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText(get('message').value)
-    get('copy').textContent = 'Texte copié'
+    get('copy').textContent = 'Texte copi\u00e9'
   } catch {
     get('message').select()
-    get('copy').textContent = 'Copiez la sélection'
+    get('copy').textContent = 'Copiez la s\u00e9lection'
   }
 }

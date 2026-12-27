@@ -83,7 +83,8 @@ async function refreshReviews() {
       const response = await fetch(url, {signal: AbortSignal.timeout(6000)})
       if (!response.ok) continue
       const data = await response.json()
-      if (!data.length) continue
+      // Une ancienne copie du flux peut avoir perdu ses accents.
+      if (!data.length || data.some(item => /\ufffd|\?\p{L}|\p{L}\?(?=[.,!])/u.test(item.author + ' ' + item.body))) continue
       const cards = data.map(reviewCard)
       quotes = cards
       reviews.replaceChildren(...cards)
@@ -137,3 +138,4 @@ get('copy').onclick = async () => {
     get('copy').textContent = 'Copiez la s\u00e9lection'
   }
 }
+

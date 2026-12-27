@@ -46,11 +46,17 @@
 <section id="avis">
   <div class="label">Avis clients</div>
   <h2>Vos retours après les travaux</h2>
-  <div class="reviews">
+  <div class="reviews" aria-live="off">
     <blockquote>« Le travail est qualitatif et le résultat est soigné ! »<cite>Jeremy M</cite></blockquote>
     <blockquote>« Nous recommandons sans hésiter ses services. »<cite>Justine Gasperini</cite></blockquote>
     <blockquote>« conseil, installation et suivi au top. »<cite>boyer julien</cite></blockquote>
     <blockquote>« Travail impeccable, efficace et très gentil. »<cite>Cc Mul</cite></blockquote>
+  </div>
+  <div class="controls" hidden>
+    <button id="backReview" aria-label="Avis précédent">←</button>
+    <span id="position"></span>
+    <button id="forwardReview" aria-label="Avis suivant">→</button>
+    <button id="playReview">Pause</button>
   </div>
   <a class="phone" href="https://www.google.com/maps/search/?api=1&amp;query=Habitontoit&amp;query_place_id=ChIJf-eHtvJjjUcRdcEdDGxVcFM">Lire les avis sur Google Maps ↗</a>
 </section>

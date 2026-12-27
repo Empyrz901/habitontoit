@@ -27,6 +27,40 @@ function slide(step) {
 get('prev').onclick = () => slide(-1)
 get('next').onclick = () => slide(1)
 
+const reviews = document.querySelector('.reviews')
+const quotes = [...reviews.children]
+let reviewIndex = 0
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches
+let reviewTimer
+
+function showReview(step) {
+  reviewIndex = (reviewIndex + step + quotes.length) % quotes.length
+  quotes.forEach((quote, index) => quote.setAttribute('aria-hidden', index !== reviewIndex))
+  get('position').textContent = (reviewIndex + 1) + ' / ' + quotes.length
+}
+
+function setPlayback(enabled) {
+  playing = enabled
+  clearInterval(reviewTimer)
+  if (playing) reviewTimer = setInterval(() => showReview(1), 7000)
+  reviews.setAttribute('aria-live', playing ? 'off' : 'polite')
+  get('playReview').textContent = playing ? 'Pause' : 'Reprendre'
+}
+
+reviews.classList.add('active')
+document.querySelector('.controls').hidden = false
+showReview(0)
+setPlayback(playing)
+get('playReview').onclick = () => setPlayback(!playing)
+get('backReview').onclick = () => {
+  setPlayback(false)
+  showReview(-1)
+}
+get('forwardReview').onclick = () => {
+  setPlayback(false)
+  showReview(1)
+}
+
 const dialog = document.querySelector('dialog')
 function prepare() {
   const town = get('town').value.trim()

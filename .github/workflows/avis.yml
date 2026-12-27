@@ -11,7 +11,9 @@ jobs:
   reviews:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          ref: main
       - run: curl -fsSL --retry 3 --max-time 30 https://www.habitontoit.fr/ | node sync-reviews.mjs
       - run: |
           git add reviews.json

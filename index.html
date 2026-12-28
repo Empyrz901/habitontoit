@@ -3,19 +3,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Habitontoit | &#xc9;lectricien solaire en Bourgogne-Franche-Comt&#xe9;</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
 <header>
-  <a class="brand" href="#accueil"><svg viewBox="0 0 60 48" aria-hidden="true"><circle cx="35" cy="18" r="14" fill="#ffbc32"/><path d="M2 36 24 15 55 40 M10 43 24 30 40 43" stroke="currentColor" stroke-width="6" fill="none"/></svg>Habitontoit</a>
-  <nav><a href="#services">Nos services</a><a href="#entreprise">L&#x2019;entreprise</a><a href="#realisations">R&#xe9;alisations</a><a href="#avis">Avis clients</a><a href="#faq">FAQ</a></nav>
+  <a class="brand" href="#accueil"><svg viewBox="0 0 58 48" aria-hidden="true"><g stroke="#ffca39" stroke-width="3.2" stroke-linecap="round"><path d="M29 2v5M15 6l3 5M5 16l6 2M43 6l-3 5M53 16l-6 2"/><path d="M17 22a12 12 0 0 1 24 0" fill="none"/></g><path d="M1 39 29 18 57 39H47L29 26 11 39ZM16 43l13-10 13 10Z" fill="currentColor"/></svg>Habitontoit</a>
+  <button id="menu" aria-controls="navigation" aria-label="Menu" aria-expanded="false">&#x2630;</button>
+  <nav id="navigation"><a href="#services">Nos services</a><a href="#entreprise">L&#x2019;entreprise</a><a href="#realisations">R&#xe9;alisations</a><a href="#avis">Avis clients</a><a href="#faq">FAQ</a></nav>
   <a aria-label="Appeler Habitontoit" class="phone" href="tel:+33648042171"><svg viewBox="0 0 24 24"><path d="M3 3h5l2 5-3 2q2 5 7 7l2-3 5 2v5Q4 22 3 3Z"/></svg>06 48 04 21 71</a>
-  <button id="menu" aria-label="Menu" aria-expanded="false">&#x2630;</button>
 </header>
 <main>
-<section id="accueil">
-  <div class="label">Bourgogne-Franche-Comt&#xe9;</div>
-  <h1>L&#x2019;&#xe9;nergie solaire,<br><em>chez vous.</em></h1>
-  <p>Installation de panneaux photovolta&#xef;ques, bornes de recharge et &#xe9;lectricit&#xe9; g&#xe9;n&#xe9;rale &#xe0; Besan&#xe7;on et dans toute la r&#xe9;gion.</p>
-  <div class="actions"><button class="quote">Demander un devis gratuit</button><a href="#realisations">Voir nos r&#xe9;alisations <span>&#x2198;</span></a></div>
+<section id="accueil" tabindex="-1">
+  <img id="panorama" src="soleil.jpg" alt="" fetchpriority="high">
+  <div class="intro">
+    <div class="location"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Besan&#xe7;on et sa r&#xe9;gion</div>
+    <h1>L&#x2019;&#xe9;nergie solaire,<br>chez vous.</h1>
+    <p>Panneaux photovolta&#xef;ques, bornes de recharge et &#xe9;lectricit&#xe9; g&#xe9;n&#xe9;rale en Bourgogne-Franche-Comt&#xe9;.</p>
+    <div class="actions"><button class="quote">Demander un devis gratuit</button><a href="#realisations">Nos r&#xe9;alisations <span aria-hidden="true">&#x2198;</span></a></div>
+  </div>
+  <div class="slides" role="group" aria-label="Photos de toitures">
+    <output id="counter">01</output><div class="track"><div></div></div>03
+    <button id="back" aria-label="Photo pr&#xe9;c&#xe9;dente">&#x2190;</button>
+    <button id="forward" aria-label="Photo suivante">&#x2192;</button>
+  </div>
 </section>
 <aside>
   <div><svg viewBox="0 0 24 24"><path d="m12 2 9 3v6q0 7-9 11-9-4-9-11V5Z M8 11l3 3 5-6"/></svg>RGE QualiPV</div>
@@ -25,15 +34,15 @@
 </aside>
 <section id="services">
   <div class="label">Nos services</div>
-  <h2>Votre projet &#xe9;lectrique</h2>
+  <h2>Le solaire et l&#x2019;&#xe9;lectricit&#xe9;</h2>
   <div class="grid">
-    <article><img src="4.jpg" alt="Panneaux en toiture"><h3>Panneaux solaires</h3><p>Produisez votre &#xe9;lectricit&#xe9; avec une installation de 3, 6 ou 9 kWc adapt&#xe9;e &#xe0; votre toiture.</p><button class="quote">Devis solaire</button></article>
-    <article><img src="7.jpg" alt="&#xc9;quipement &#xe9;lectrique mural"><h3>Bornes de recharge</h3><p>Rechargez votre voiture chez vous ou sur votre lieu de travail avec une borne d&#xe9;di&#xe9;e.</p><button class="quote">Devis borne</button></article>
-    <article><img src="8.jpg" alt="Tableau &#xe9;lectrique"><h3>&#xc9;lectricit&#xe9; g&#xe9;n&#xe9;rale</h3><p>Installation, r&#xe9;novation de tableau ou d&#xe9;pannage &#xe9;lectrique pour votre logement.</p><button class="quote">Devis &#xe9;lectricit&#xe9;</button></article>
+    <article><img loading="lazy" src="4.jpg" alt="Panneaux en toiture"><h3>Panneaux solaires</h3><p>Produisez votre &#xe9;lectricit&#xe9; avec une installation de 3, 6 ou 9 kWc adapt&#xe9;e &#xe0; votre toiture.</p><button class="quote">Devis solaire</button></article>
+    <article><img loading="lazy" src="7.jpg" alt="&#xc9;quipement &#xe9;lectrique mural"><h3>Bornes de recharge</h3><p>Rechargez votre voiture chez vous ou sur votre lieu de travail avec une borne d&#xe9;di&#xe9;e.</p><button class="quote">Devis borne</button></article>
+    <article><img loading="lazy" src="8.jpg" alt="Tableau &#xe9;lectrique"><h3>&#xc9;lectricit&#xe9; g&#xe9;n&#xe9;rale</h3><p>Installation, r&#xe9;novation de tableau ou d&#xe9;pannage &#xe9;lectrique pour votre logement.</p><button class="quote">Devis &#xe9;lectricit&#xe9;</button></article>
   </div>
 </section>
 <section id="entreprise">
-  <img src="1.jpg" alt="V&#xe9;hicule Habitontoit devant un chantier solaire">
+  <img loading="lazy" src="1.jpg" alt="V&#xe9;hicule Habitontoit devant un chantier solaire">
   <div><div class="label">L&#x2019;entreprise</div><h2>&#xc0; Serre-les-Sapins, pr&#xe8;s de Besan&#xe7;on</h2>
   <p>Depuis Serre-les-Sapins dans le Doubs, nous accompagnons particuliers et professionnels en Bourgogne-Franche-Comt&#xe9;. Nous posons des panneaux Voltec Solar fabriqu&#xe9;s en Alsace.</p>
   <a aria-label="Appeler Habitontoit" class="phone" href="tel:+33648042171">Appeler le 06 48 04 21 71</a></div>
@@ -44,8 +53,7 @@
   <figcaption><button id="prev" aria-label="Pr&#xe9;c&#xe9;dent">&#x2190;</button><output id="caption">Panneaux sur toiture en tuiles</output><button id="next" aria-label="Suivant">&#x2192;</button></figcaption></figure>
 </section>
 <section id="avis">
-  <div class="label">Avis clients</div>
-  <h2>Nos avis <span class="google"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span></h2>
+  <h2>Les avis de nos clients</h2>
   <script src="https://elfsightcdn.com/platform.js" async></script>
   <div class="elfsight-app-278aa00b-21b4-49c3-add4-103d30fcc52d" data-elfsight-app-lazy></div>
   <a class="phone" href="https://www.google.com/maps/place/Habitontoit/@47.2368453,5.9355983,1034m/data=!3m1!1e3!4m17!1m8!3m7!1s0x478d63f2b687e77f:0x5370556c0c1dc175!2sHabitontoit!8m2!3d47.2368453!4d5.9355983!10e1!16s%2Fg%2F11w1v5hr_6!3m7!1s0x478d63f2b687e77f:0x5370556c0c1dc175!8m2!3d47.2368453!4d5.9355983!9m1!1b1!16s%2Fg%2F11w1v5hr_6" target="_blank" rel="noopener">Voir tous les avis sur Google Maps &#x2197;</a>
@@ -58,6 +66,7 @@
   <button class="quote">Demander un devis gratuit</button>
 </section>
 </main>
+<footer><a href="#accueil">Habitontoit &#x2191;</a><a aria-label="Appeler Habitontoit" class="phone" href="tel:+33648042171">Appeler le 06 48 04 21 71</a></footer>
 <dialog aria-labelledby="title">
   <button id="close" aria-label="Fermer">&#xd7;</button>
   <h2 id="title">Votre devis gratuit</h2>
@@ -69,7 +78,7 @@
   <button id="copy">Copier le texte</button>
   <a href="https://www.habitontoit.fr/contact/">Formulaire Habitontoit &#x2197;</a>
 </dialog>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 </html>
 
 

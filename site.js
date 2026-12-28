@@ -8,6 +8,25 @@ nav.onclick = () => {
   get('menu').setAttribute('aria-expanded', false)
 }
 
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    nav.classList.remove('open')
+    get('menu').setAttribute('aria-expanded', false)
+    get('menu').focus()
+  }
+})
+
+const panoramas = ['soleil.jpg', '2.jpg', '4.jpg']
+let panoramaIndex = 0
+function changePanorama(step) {
+  panoramaIndex = (panoramaIndex + step + panoramas.length) % panoramas.length
+  get('panorama').src = panoramas[panoramaIndex]
+  get('counter').textContent = String(panoramaIndex + 1).padStart(2, '0')
+  document.querySelector('.track div').style.width = (panoramaIndex + 1) * 100 / panoramas.length + '%'
+}
+get('back').onclick = () => changePanorama(-1)
+get('forward').onclick = () => changePanorama(1)
+
 const photos = [
   [5, 'Panneaux sur toiture en tuiles'],
   [3, 'Installation sur toit plat'],

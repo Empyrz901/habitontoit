@@ -43,7 +43,13 @@ flock -n 9 || { status=$?; [[ $status == 1 ]] && exit 0; exit "$status"; }
 if [[ ${1:-} == --update ]]; then
   changes=$(git status --porcelain)
   [[ -z "$changes" ]] || { echo "Dépôt modifié sur le serveur" >&2; exit 1; }
+  previous=$(git rev-parse HEAD)
   git pull --quiet --ff-only --no-tags origin "$branch"
+  # Charger la nouvelle liste de fichiers dès le premier passage de la tâche.
+  if ! git diff --quiet "$previous" HEAD -- deploy/o2switch.sh; then
+    exec 9>&-
+    exec /bin/bash deploy/o2switch.sh
+  fi
 fi
 revision=$(git rev-parse --verify 'HEAD^{commit}')
 if [[ -f "$state/published" && $(cat "$state/published") == "$revision" ]]; then

@@ -76,6 +76,7 @@ figcaption button:hover{background:var(--sun)}
 #avis .phone{margin:auto}
 #faq{background:var(--ink);color:white}
 details{padding:22px 0;border-bottom:1px solid #ffffff40}
+details a{text-decoration:underline;text-underline-offset:3px}
 summary{cursor:pointer;font-size:20px;font-weight:bold;margin-bottom:6px}
 #faq button{margin-top:35px}
 dialog{max-height:90vh;max-height:90dvh;overflow:auto;width:min(94%,510px);border:none;border-radius:18px;color:inherit;padding:32px}

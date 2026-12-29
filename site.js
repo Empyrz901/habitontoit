@@ -52,6 +52,22 @@ function slide(step) {
 get('prev').onclick = () => slide(-1)
 get('next').onclick = () => slide(1)
 
+// Le lien Google Maps reste accessible si le widget tiers ne répond pas.
+const reviews = get('avis')
+function loadReviews() {
+  reviews.append(get('reviews-loader').content)
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return
+    observer.disconnect()
+    loadReviews()
+  }, {rootMargin: '700px 0px'})
+  observer.observe(reviews)
+} else {
+  loadReviews()
+}
+
 const dialog = document.querySelector('dialog')
 function prepare() {
   const town = get('town').value.trim()

@@ -16,11 +16,15 @@ document.addEventListener('keydown', event => {
   }
 })
 
-const panoramas = ['soleil.jpg', '2.jpg', '4.jpg']
+const panoramas = ['soleil', 'toiture-deux-pans', 'panneaux-solaires']
 let panoramaIndex = 0
 function changePanorama(step) {
   panoramaIndex = (panoramaIndex + step + panoramas.length) % panoramas.length
-  get('panorama').src = panoramas[panoramaIndex]
+  const image = get('panorama')
+  const name = panoramas[panoramaIndex]
+  const widths = panoramaIndex === 0 ? [1200, 1983] : [1280]
+  image.srcset = widths.map(w => 'images/' + name + '-' + w + '.webp ' + w + 'w').join(', ')
+  image.src = 'images/' + name + '-' + widths[widths.length - 1] + '.webp'
   get('counter').textContent = String(panoramaIndex + 1).padStart(2, '0')
   document.querySelector('.track div').style.width = (panoramaIndex + 1) * 100 / panoramas.length + '%'
 }
@@ -28,18 +32,20 @@ get('back').onclick = () => changePanorama(-1)
 get('forward').onclick = () => changePanorama(1)
 
 const photos = [
-  [5, 'Panneaux sur toiture en tuiles'],
-  [3, 'Installation sur toit plat'],
-  [2, 'Maison \u00e0 deux pans'],
-  [6, 'Panneaux au-dessus du balcon'],
-  [7, 'Onduleur et protections \u00e9lectriques'],
-  [8, 'Tableau \u00e9lectrique']
+  ['toiture-tuiles', 'Panneaux sur toiture en tuiles'],
+  ['toit-plat', 'Installation sur toit plat'],
+  ['toiture-deux-pans', 'Maison \u00e0 deux pans'],
+  ['balcon', 'Panneaux au-dessus du balcon'],
+  ['onduleur', 'Onduleur et protections \u00e9lectriques'],
+  ['tableau', 'Tableau \u00e9lectrique']
 ]
 let current = 0
 function slide(step) {
   current = (current + step + photos.length) % photos.length
   const [file, description] = photos[current]
-  get('photo').src = file + '.jpg'
+  const image = get('photo')
+  image.srcset = [640, 1280].map(w => 'images/' + file + '-' + w + '.webp ' + w + 'w').join(', ')
+  image.src = 'images/' + file + '-1280.webp'
   get('photo').alt = description
   get('caption').textContent = description
 }

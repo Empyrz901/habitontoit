@@ -1,20 +1,38 @@
 #!/bin/bash
-# cPanel : cloner la branche production dans ~/repositories/habitontoit.
-# Cron (*/5 * * * *) : /bin/bash "$HOME/repositories/habitontoit/deploy/o2switch.sh" --update
+# Un clone cPanel par branche, hors de la racine web.
+# Cron : /bin/bash "$HOME/repositories/habitontoit-preview/deploy/o2switch.sh" --update
+# Cron : /bin/bash "$HOME/repositories/habitontoit/deploy/o2switch.sh" --update
 set -euo pipefail
 umask 077
 export PATH="/usr/local/cpanel/3rdparty/bin:/usr/local/bin:/usr/bin:/bin"
 export GIT_TERMINAL_PROMPT=0
 
 cd "$(dirname "$0")/.."
-[[ $(git branch --show-current) == production ]] || {
-  echo "Publication réservée à la branche production" >&2
-  exit 1
-}
-root="$HOME/public_html"
-state="$HOME/.habitontoit"
-[[ -d "$root" && -f "$root/index.php" && -d "$root/wp-content" ]] || {
-  echo "Racine WordPress introuvable : $root" >&2
+branch=$(git branch --show-current)
+case "$branch" in
+  main)
+    root="$HOME/preview.habitontoit.fr"
+    state="$HOME/.habitontoit-preview"
+    [[ ! -e "$root/wp-content" && ! -e "$root/index.php" ]] || {
+      echo "Prévisualisation interrompue : installation PHP détectée" >&2
+      exit 1
+    }
+    ;;
+  production)
+    root="$HOME/public_html"
+    state="$HOME/.habitontoit"
+    [[ -f "$root/index.php" && -d "$root/wp-content" ]] || {
+      echo "Racine WordPress introuvable : $root" >&2
+      exit 1
+    }
+    ;;
+  *)
+    echo "Branche non déployable : $branch" >&2
+    exit 1
+    ;;
+esac
+[[ -d "$root" && ! -L "$root" && ! "$root" -ef "$PWD" ]] || {
+  echo "Racine web absente ou non isolée : $root" >&2
   exit 1
 }
 mkdir -p "$state"
@@ -25,7 +43,7 @@ flock -n 9 || { status=$?; [[ $status == 1 ]] && exit 0; exit "$status"; }
 if [[ ${1:-} == --update ]]; then
   changes=$(git status --porcelain)
   [[ -z "$changes" ]] || { echo "Dépôt modifié sur le serveur" >&2; exit 1; }
-  git pull --quiet --ff-only --no-tags origin production
+  git pull --quiet --ff-only --no-tags origin "$branch"
 fi
 revision=$(git rev-parse --verify 'HEAD^{commit}')
 if [[ -f "$state/published" && $(cat "$state/published") == "$revision" ]]; then
@@ -57,6 +75,12 @@ done < "$stage/manifest"
 for file in index.html style.css site.js manrope.woff2; do
   [[ -s "$stage/$file" ]] || { echo "Fichier indispensable absent : $file" >&2; exit 1; }
 done
+if [[ "$branch" == main ]]; then
+  # Garder la prévisualisation accessible aux robots pour qu'ils lisent le noindex.
+  sed -i '/<meta name="robots"/d; /<head>/a\<meta name="robots" content="noindex,follow">' "$stage/index.html"
+  grep -q 'name="robots" content="noindex,follow"' "$stage/index.html"
+  printf 'User-agent: *\nAllow: /\n' > "$stage/robots.txt"
+fi
 [[ ! -L "$root/images" ]] || { echo "Dossier images lié : publication interrompue" >&2; exit 1; }
 if [[ ! -d "$root/images" && -d "$stage/images" ]]; then
   (umask 022; mkdir "$root/images")

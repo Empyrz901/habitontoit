@@ -33,6 +33,7 @@ get('forward').onclick = () => changePanorama(1)
 
 const photos = [
   ['toiture-tuiles', 'Panneaux sur un toit en tuiles'],
+  ['panneaux-maison-enduit', 'Panneaux solaires sur le toit en tuiles d’une maison à façade claire'],
   ['toit-plat', 'Installation sur toit plat'],
   ['toiture-deux-pans', 'Toiture à deux pans'],
   ['balcon', 'Panneaux au-dessus du balcon'],

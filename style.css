@@ -9,8 +9,8 @@ button{background:none;border:none;padding:0}
 header,nav,.phone,.brand,.actions,aside,aside div,.label,figcaption,.quote,.location,.slides,.actions a{display:flex;align-items:center}
 header,aside,figcaption{justify-content:space-between}
 header{position:absolute;inset:0 var(--pad) auto;z-index:2;height:100px;color:white;border-bottom:1px solid #ffffff45}
-.brand{font-size:31px;letter-spacing:-1.7px;gap:9px;font-weight:800}
-.brand svg{width:52px}
+.brand{height:90%;aspect-ratio:1.26;overflow:hidden;background:white;border-radius:10px}
+.brand img{width:142%;height:auto;flex:none;transform:translate(-18%,4%)}
 nav{gap:clamp(20px,2.4vw,46px);font-size:15px}
 nav a{font-weight:650}
 nav a:hover,.actions a:hover,dialog a:hover{text-decoration:underline;text-underline-offset:6px}
@@ -19,7 +19,6 @@ nav a:hover,.actions a:hover,dialog a:hover{text-decoration:underline;text-under
 header .phone{border:1px solid #ffffffa6;background:#11252c30;padding:12px 22px}
 header .phone:hover,.slides button:hover{background:white;color:var(--ink)}
 svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.brand svg{stroke:none}
 header .phone svg,.location svg{color:var(--sun)}
 #menu{display:none;order:1}
 footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:24px var(--pad);background:var(--ink);color:white;border-top:1px solid #ffffff42}
@@ -41,9 +40,10 @@ p{font-size:18px;max-width:520px;margin:0 0 32px}
 .intro p{font-size:clamp(18px,1.38vw,22px);max-width:27em;line-height:1.55;margin-bottom:36px}
 .actions{gap:32px}
 .actions a{gap:10px}
-.actions span{font:24px Arial}
+.actions span{font:24px Arial;transform:rotate(45deg)}
 .quote{background:var(--sun);color:#11272a;padding:17px 26px}
-.quote:after{content:"\2197";font:24px/1 Arial;margin-left:8px}
+.quote:after,.external{display:inline-block;transform:rotate(-45deg)}
+.quote:after{content:"\2192";font:24px/1 Arial;margin-left:8px}
 .quote:hover{background:#ffdc79}
 .slides{position:absolute;bottom:42px;right:var(--pad);gap:12px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
 .track{width:88px;background:#ffffff65;height:2px}
@@ -53,6 +53,9 @@ p{font-size:18px;max-width:520px;margin:0 0 32px}
 aside{padding:36px var(--pad);border-bottom:1px solid #dae1e1}
 aside div{gap:15px;justify-content:center;font-size:clamp(15px,1.24vw,20px);font-weight:750;letter-spacing:-.025em}
 aside div+div{border-left:1px solid #d6dddd;padding-left:4vw}
+aside span{max-width:20ch}
+aside small{display:block;font-weight:600;letter-spacing:normal}
+aside a:hover{text-decoration:underline}
 aside svg{width:36px;flex:none;stroke-width:1.5;color:#a56900}
 .label{font-size:16px;font-weight:750;gap:12px;margin-bottom:18px}
 .label:before{content:"";width:32px;height:3px;background:var(--sun)}
@@ -108,8 +111,6 @@ article img{max-height:380px}
 }
 @media(max-width:720px){
 :root{--pad:5.5vw}
-.brand{font-size:23px;gap:6px}
-.brand svg{width:40px}
 header .phone{font-size:0;gap:0;padding:10px}
 #accueil{min-height:700px;padding-block:220px 104px;align-items:end}
 #panorama{object-position:61% center}

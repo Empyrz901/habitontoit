@@ -32,9 +32,9 @@ get('back').onclick = () => changePanorama(-1)
 get('forward').onclick = () => changePanorama(1)
 
 const photos = [
-  ['toiture-tuiles', 'Panneaux sur toiture en tuiles'],
+  ['toiture-tuiles', 'Panneaux sur un toit en tuiles'],
   ['toit-plat', 'Installation sur toit plat'],
-  ['toiture-deux-pans', 'Maison \u00e0 deux pans'],
+  ['toiture-deux-pans', 'Toiture à deux pans'],
   ['balcon', 'Panneaux au-dessus du balcon'],
   ['onduleur', 'Onduleur et protections \u00e9lectriques'],
   ['tableau', 'Tableau \u00e9lectrique']
@@ -72,7 +72,7 @@ const dialog = document.querySelector('dialog')
 function prepare() {
   const town = get('town').value.trim()
   const location = town ? ' \u00e0 ' + town : ''
-  const message = 'Bonjour, je souhaite un devis pour mon projet \u00ab ' + get('project').value + ' \u00bb' + location + '. Pouvez-vous me rappeler ? Merci.'
+  const message = 'Bonjour, je souhaite une étude personnalisée pour mon projet \u00ab ' + get('project').value + ' \u00bb' + location + '. Pouvez-vous me rappeler ? Merci.'
   get('message').value = message
   get('sms').href = 'sms:+33648042171?body=' + encodeURIComponent(message)
   get('copy').textContent = 'Copier le texte'

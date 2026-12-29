@@ -24,6 +24,7 @@ header .phone svg,.location svg{color:var(--sun)}
 #menu{display:none;order:1}
 footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:24px var(--pad);background:var(--ink);color:white;border-top:1px solid #ffffff42}
 footer .phone{padding:0}
+.links{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px}
 footer a:hover{text-decoration:underline}
 section{padding:clamp(68px,7.5vw,125px) var(--pad)}
 #accueil{isolation:isolate;position:relative;color:white;display:flex;align-items:center;min-height:clamp(660px,51vw,870px);padding-block:155px 85px;background:#132b33}
@@ -31,7 +32,7 @@ section{padding:clamp(68px,7.5vw,125px) var(--pad)}
 #panorama{object-fit:cover}
 #accueil:after{content:"";z-index:-1;background:linear-gradient(90deg,rgba(4,21,28,.8),rgba(6,23,30,.54) 33%,transparent 67%),linear-gradient(#101c2c88,transparent 32%,transparent 66%,#05151e66)}
 .location{gap:9px;font-weight:650;font-size:16px}
-#panorama:not([src="soleil.jpg"])+.intro{ text-shadow:0 1px 5px #081822 }
+#panorama:not([src*="soleil"])+.intro{ text-shadow:0 1px 5px #081822 }
 .actions button{text-shadow:none}
 h1,h2,h3{margin:0;font-weight:750;line-height:1.06;letter-spacing:-.055em}
 h1{font-size:clamp(66px,6.1vw,100px);margin:22px 0 25px}
@@ -58,7 +59,7 @@ h2{font-size:clamp(36px,4vw,68px);margin-bottom:40px}
 .grid,#entreprise{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 article{display:flex;align-items:start;flex-direction:column}
 article img,#entreprise img,figure img{width:100%;object-fit:cover;border-radius:14px}
-article img{aspect-ratio:1.38}
+article img{height:auto;aspect-ratio:1.38}
 article .quote{margin-top:auto;background:transparent;padding:8px 0;border-radius:0;border-bottom:2px solid var(--sun)}
 article .quote:hover{border-color:currentColor}
 h3{font-size:clamp(23px,2vw,34px);margin:24px 0 14px}
@@ -75,20 +76,22 @@ figcaption button:hover{background:var(--sun)}
 #avis .phone{margin:auto}
 #faq{background:var(--ink);color:white}
 details{padding:22px 0;border-bottom:1px solid #ffffff40}
+details a{text-decoration:underline;text-underline-offset:3px}
 summary{cursor:pointer;font-size:20px;font-weight:bold;margin-bottom:6px}
 #faq button{margin-top:35px}
-dialog{width:min(94%,510px);border:none;border-radius:18px;color:inherit;padding:32px}
+dialog{max-height:90vh;max-height:90dvh;overflow:auto;width:min(94%,510px);border:none;border-radius:18px;color:inherit;padding:32px}
 dialog::backdrop{background:#052a31aa}
 #close{position:absolute;right:2px;top:0;width:44px;height:44px;font-size:26px}
 dialog h2{font-size:32px;margin:10px 0 22px}
 input,select,textarea{display:block;width:100%;font:inherit;padding:10px;margin:5px 0 15px;border:1px solid #aac0bf;border-radius:8px}
+dialog input,dialog select,dialog textarea{font-size:16px}
 dialog p{font-size:15px;margin-bottom:10px}
 textarea{height:100px}
 #copy{margin:16px 14px 0 0;text-decoration:underline}
 
 @media(max-width:1080px){
 header{height:80px}
-#menu{display:block;font-size:26px}
+#menu{display:block;min-width:44px;min-height:44px;font-size:26px}
 nav{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--ink);padding:24px;border-radius:14px}
 nav.open{display:flex;flex-direction:column;gap:20px}
 header .phone{margin-left:auto;margin-right:18px}
@@ -106,7 +109,7 @@ header .phone{font-size:0;gap:0;padding:10px}
 #accueil{min-height:700px;padding-block:220px 104px;align-items:end}
 #panorama{object-position:61% center}
 #accueil:after{background:linear-gradient(#081d2baa,transparent 24%,#051c29a6 46%,#061823eb)}
-h1{font-size:10.6vw;margin:16px 0 22px}
+h1{font-size:10.3vw;margin:16px 0 22px}
 .intro p{font-size:17px;margin-bottom:26px}
 .actions{gap:20px;flex-direction:column;align-items:start}
 .actions a{font-size:15px}
@@ -117,7 +120,7 @@ aside div{font-size:13px;gap:8px}
 aside svg{width:27px}
 section{padding-block:54px}
 figure img,#entreprise img{height:315px}
-figcaption button{width:40px;height:40px}
+figcaption button{width:44px;height:44px}
 .quote,.phone{font-size:15px;padding:15px 19px}
 }
 @media(prefers-reduced-motion:reduce){

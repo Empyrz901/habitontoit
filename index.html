@@ -116,7 +116,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
@@ -151,9 +151,9 @@
   <div class="label">Nos services</div>
   <h2>Le solaire et l&#x2019;&#xe9;lectricit&#xe9;</h2>
   <div class="grid">
-    <article><img loading="lazy" src="images/panneaux-solaires-1280.webp" srcset="images/panneaux-solaires-640.webp 640w, images/panneaux-solaires-1280.webp 1280w" sizes="(max-width:1080px) 100vw, 28vw" width="1280" height="1707" alt="Deux rang&#xe9;es de panneaux photovolta&#xef;ques sur un toit en tuiles"><h3>Panneaux photovolta&#xef;ques</h3><p>Nous &#xe9;tudions votre toiture et vos factures pour dimensionner votre installation solaire de 3 à 36 kWc.</p><button class="quote">Étudier mon projet solaire</button></article>
-    <article><img loading="lazy" src="images/borne-recharge-1280.webp" srcset="images/borne-recharge-640.webp 640w, images/borne-recharge-1280.webp 1280w" sizes="(max-width:1080px) 100vw, 28vw" width="1280" height="1707" class="borne" alt="Borne de recharge pour véhicule électrique fixée sur un pilier extérieur"><h3>Bornes de recharge</h3><p>Pour votre maison ou votre entreprise, nous adaptons la puissance de la borne &#xe0; votre v&#xe9;hicule et &#xe0; votre abonnement.</p><button class="quote">Choisir ma borne</button></article>
-    <article><img loading="lazy" src="images/tableau-1280.webp" srcset="images/tableau-640.webp 640w, images/tableau-1280.webp 1280w" sizes="(max-width:1080px) 100vw, 28vw" width="1280" height="1707" alt="Tableau &#xe9;lectrique"><h3>&#xc9;lectricit&#xe9; g&#xe9;n&#xe9;rale</h3><p>Vous r&#xe9;novez votre logement ou une panne vous prive de courant&#xa0;? Nous installons, r&#xe9;novons et d&#xe9;pannons vos &#xe9;quipements.</p><button class="quote">Étudier mes travaux</button></article>
+    <article><img loading="lazy" src="images/panneaux-solaires-1280.webp" srcset="images/panneaux-solaires-640.webp 640w, images/panneaux-solaires-1280.webp 1280w" sizes="(max-width:1080px) 100vw, 28vw" width="1280" height="1707" alt="Deux rang&#xe9;es de panneaux photovolta&#xef;ques sur un toit en tuiles"><h3>Panneaux photovolta&#xef;ques</h3><p>Nous &#xe9;tudions votre toiture et vos factures pour dimensionner votre installation solaire de 3 à 36 kWc.</p><button class="quote" data-project="solaire">Étudier mon projet solaire</button></article>
+    <article><img loading="lazy" src="images/borne-recharge-1280.webp" srcset="images/borne-recharge-640.webp 640w, images/borne-recharge-1280.webp 1280w" sizes="(max-width:1080px) 100vw, 28vw" width="1280" height="1707" class="borne" alt="Borne de recharge pour véhicule électrique fixée sur un pilier extérieur"><h3>Bornes de recharge</h3><p>Pour votre maison ou votre entreprise, nous adaptons la puissance de la borne &#xe0; votre v&#xe9;hicule et &#xe0; votre abonnement.</p><button class="quote" data-project="borne">Choisir ma borne</button></article>
+    <article><img loading="lazy" src="images/tableau-1280.webp" srcset="images/tableau-640.webp 640w, images/tableau-1280.webp 1280w" sizes="(max-width:1080px) 100vw, 28vw" width="1280" height="1707" alt="Tableau &#xe9;lectrique"><h3>&#xc9;lectricit&#xe9; g&#xe9;n&#xe9;rale</h3><p>Vous r&#xe9;novez votre logement ou une panne vous prive de courant&#xa0;? Nous installons, r&#xe9;novons et d&#xe9;pannons vos &#xe9;quipements.</p><button class="quote" data-project="electricite">Étudier mes travaux</button></article>
   </div>
 </section>
 <section id="entreprise">
@@ -187,17 +187,34 @@
 </main>
 <footer><a href="#accueil">Habitontoit &#x2191;</a><div class="links"><a href="https://www.habitontoit.fr/contact/">Contact</a><a href="https://www.habitontoit.fr/about/">Mentions l&#xe9;gales</a></div><a aria-label="Appeler Habitontoit" class="phone" href="tel:+33648042171">Appeler le 06 48 04 21 71</a></footer>
 <dialog aria-labelledby="title">
-  <button id="close" aria-label="Fermer">&#xd7;</button>
-  <h2 id="title">Votre étude personnalisée</h2>
-  <label>Votre projet<select id="project"><option>Panneaux solaires</option><option>Borne de recharge</option><option>&#xc9;lectricit&#xe9; g&#xe9;n&#xe9;rale</option></select></label>
-  <label>Votre commune<input id="town" autocomplete="address-level2" placeholder="Ex. : Besançon"></label>
-  <p>Sur mobile, ajoutez vos photos dans l&#x2019;application Messages avant l&#x2019;envoi. Sur ordinateur, copiez le texte et utilisez le formulaire Habitontoit.</p>
-  <textarea readonly aria-label="Message &#xe0; envoyer" id="message"></textarea>
-  <a id="sms" class="quote">Pr&#xe9;parer le SMS</a>
-  <button id="copy">Copier le texte</button>
-  <a href="https://www.habitontoit.fr/contact/">Formulaire Habitontoit <span class="external" aria-hidden="true">&#x2192;</span></a>
+  <button id="close" type="button" aria-label="Fermer">&#xd7;</button>
+  <h2 id="title">Parlons de votre projet</h2>
+  <div class="project-fields">
+    <label>Votre projet
+      <select id="project" autofocus>
+        <option value="solaire">Panneaux solaires</option>
+        <option value="borne">Borne de recharge</option>
+        <option value="electricite">Électricité générale</option>
+      </select>
+    </label>
+    <label>Votre commune <span class="optional">(facultatif)</span>
+      <input id="town" autocomplete="address-level2" placeholder="Ex. : Besançon" maxlength="100">
+    </label>
+  </div>
+  <label for="project-details">Précisions <span class="optional">(facultatif)</span></label>
+  <p id="project-hint" class="field-hint">Si vous la connaissez, indiquez votre consommation annuelle en kWh.</p>
+  <textarea id="project-details" rows="3" maxlength="500" aria-describedby="project-hint"></textarea>
+  <a id="sms" class="quote" href="sms:+33648042171" aria-describedby="sms-hint">Ouvrir mon SMS</a>
+  <p id="sms-hint" class="field-hint">Vous pourrez ajouter des photos dans votre application de messagerie avant l’envoi.</p>
+  <details id="message-preview">
+    <summary>Voir ou copier mon message</summary>
+    <textarea readonly aria-label="Votre message" id="message" rows="5"></textarea>
+    <button id="copy" type="button">Copier le message</button>
+    <p id="copy-status" role="status"></p>
+  </details>
+  <a class="online-contact" href="https://www.habitontoit.fr/contact/">Utiliser le formulaire en ligne</a>
 </dialog>
-<script src="site.js?v=8"></script>
+<script src="site.js?v=9"></script>
 </body>
 </html>
 

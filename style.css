@@ -83,15 +83,23 @@ details{padding:22px 0;border-bottom:1px solid #ffffff40}
 details a{display:block;width:fit-content;min-height:44px;padding-block:10px;text-decoration:underline;text-underline-offset:3px}
 summary{cursor:pointer;font-size:20px;font-weight:bold;margin-bottom:6px}
 #faq button{margin-top:35px}
-dialog{max-height:90vh;max-height:90dvh;overflow:auto;width:min(94%,510px);border:none;border-radius:18px;color:inherit;padding:32px}
+dialog{max-height:90vh;max-height:90dvh;overflow:auto;width:min(94%,510px);border:none;border-radius:18px;color:inherit;padding:clamp(18px,4vw,32px)}
 dialog::backdrop{background:#052a31aa}
 #close{position:absolute;right:2px;top:0;width:44px;height:44px;font-size:26px}
-dialog h2{font-size:32px;margin:10px 0 22px}
+dialog h2{font-size:clamp(25px,6vw,32px);margin:8px 22px 22px 0}
 input,select,textarea{display:block;width:100%;font:inherit;padding:10px;margin:5px 0 15px;border:1px solid #aac0bf;border-radius:8px}
 dialog input,dialog select,dialog textarea{font-size:16px}
 dialog p{font-size:15px;margin-bottom:10px}
-textarea{height:100px}
-#copy{margin:16px 14px 0 0;text-decoration:underline}
+dialog textarea{resize:vertical}
+.project-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));column-gap:12px}
+.optional,.field-hint{font-weight:500;color:#4a6263}
+dialog .optional{font-size:13px}
+dialog .field-hint{margin:4px 0 8px;line-height:1.45}
+dialog details{margin-top:14px;border:0;border-top:1px solid #d6dddd;padding:0}
+dialog summary{font-size:16px;align-content:center;min-height:44px;margin:0}
+#copy,.online-contact{min-height:44px;text-decoration:underline}
+.online-contact{display:inline-flex;align-items:center}
+#copy-status:empty{display:none}
 
 @media(max-width:1080px){
 header .phone,.brand,.actions a,article .quote,summary,#copy,dialog a{min-height:44px}

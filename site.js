@@ -69,31 +69,48 @@ if ('IntersectionObserver' in window) {
 }
 
 const dialog = document.querySelector('dialog')
+const project = get('project')
+const hints = {
+  solaire: 'Si vous la connaissez, indiquez votre consommation annuelle en kWh.',
+  borne: 'Vous pouvez préciser le modèle de votre véhicule et vos kilomètres par jour.',
+  electricite: 'Décrivez les travaux à réaliser ou le problème rencontré.'
+}
+
 function prepare() {
   const town = get('town').value.trim()
-  const location = town ? ' \u00e0 ' + town : ''
-  const message = 'Bonjour, je souhaite une étude personnalisée pour mon projet \u00ab ' + get('project').value + ' \u00bb' + location + '. Pouvez-vous me rappeler ? Merci.'
+  const details = get('project-details').value.trim()
+  const location = town ? ' à ' + town : ''
+  const projectName = project.selectedOptions[0].textContent
+  const lines = [
+    'Bonjour, je souhaite une étude personnalisée pour mon projet « ' + projectName + ' »' + location + '.',
+    details,
+    'Pouvez-vous me rappeler ? Merci.'
+  ]
+  const message = lines.filter(Boolean).join('\n')
   get('message').value = message
   get('sms').href = 'sms:+33648042171?body=' + encodeURIComponent(message)
-  get('copy').textContent = 'Copier le texte'
+  get('project-hint').textContent = hints[project.value]
+  get('copy-status').textContent = ''
 }
-get('town').oninput = get('project').onchange = prepare
+
+dialog.addEventListener('input', prepare)
 document.querySelectorAll('button.quote').forEach(button => {
   button.onclick = () => {
-    const article = button.closest('article')
-    if (article) get('project').selectedIndex = [...document.querySelectorAll('article')].indexOf(article)
+    if (button.dataset.project) project.value = button.dataset.project
+    get('message-preview').open = false
     prepare()
     dialog.showModal()
   }
 })
 get('close').onclick = () => dialog.close()
 get('copy').onclick = async () => {
+  const message = get('message')
   try {
-    await navigator.clipboard.writeText(get('message').value)
-    get('copy').textContent = 'Texte copi\u00e9'
+    await navigator.clipboard.writeText(message.value)
+    get('copy-status').textContent = 'Message copié.'
   } catch {
-    get('message').select()
-    get('copy').textContent = 'Copiez la s\u00e9lection'
+    message.focus()
+    message.select()
+    get('copy-status').textContent = 'Copiez le texte sélectionné avec votre appareil.'
   }
 }
-

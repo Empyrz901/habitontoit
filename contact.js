@@ -1,0 +1,91 @@
+const get = id => document.getElementById(id)
+const nav = document.querySelector('nav')
+get('menu').onclick = () => {
+  get('menu').setAttribute('aria-expanded', nav.classList.toggle('open'))
+}
+nav.onclick = () => {
+  nav.classList.remove('open')
+  get('menu').setAttribute('aria-expanded', false)
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    nav.classList.remove('open')
+    get('menu').setAttribute('aria-expanded', false)
+    get('menu').focus()
+  }
+})
+
+const form = get('request')
+const submit = form.querySelector('button[type="submit"]')
+const feedback = get('feedback')
+const project = get('project')
+const details = get('details')
+const production = !!form.elements.namedItem('_kb_form_id')
+
+try {
+  const draft = JSON.parse(sessionStorage.getItem('habitontoit-project'))
+  if (draft && [...project.options].some(option => option.value === draft.project)) {
+    project.value = draft.project
+    get('town').value = draft.town
+    details.value = draft.details
+    sessionStorage.removeItem('habitontoit-project')
+  }
+} catch {
+  // Le formulaire reste utilisable en navigation privée.
+}
+
+function buildMessage() {
+  const lines = ['Projet : ' + project.selectedOptions[0].textContent]
+  if (get('town').value.trim()) lines.push('Commune : ' + get('town').value.trim())
+  if (get('phone').value.trim()) lines.push('Téléphone : ' + get('phone').value.trim())
+  return lines.join('\n') + '\n\n' + details.value.trim()
+}
+
+for (const input of [get('name'), details]) {
+  input.oninput = () => input.setCustomValidity(input.value.trim() ? '' : 'Merci de renseigner ce champ.')
+}
+
+form.onsubmit = async event => {
+  event.preventDefault()
+  if (submit.disabled) return
+  if (!production) {
+    const preview = document.createElement('p')
+    preview.textContent = buildMessage()
+    const link = document.createElement('a')
+    link.href = form.action
+    link.textContent = 'Accéder au formulaire du site public'
+    feedback.replaceChildren('Aperçu uniquement. Aucun message envoyé.', preview, link)
+    feedback.focus()
+    return
+  }
+
+  const data = new FormData(form)
+  data.set('kb_field_2', buildMessage())
+  submit.disabled = true
+  feedback.removeAttribute('data-error')
+  feedback.textContent = 'Envoi en cours…'
+  try {
+    // Le champ caché "action" de WordPress masque la propriété form.action.
+    const response = await fetch(form.getAttribute('action'), {
+      method: 'POST',
+      body: new URLSearchParams(data),
+      mode: 'same-origin',
+      signal: AbortSignal.timeout(20000)
+    })
+    if (!response.ok || (await response.json()).success !== true) throw new Error()
+    form.reset()
+    feedback.textContent = 'Merci, votre demande a bien été envoyée. Nous vous répondrons par e-mail ou par téléphone.'
+  } catch {
+    feedback.dataset.error = 'true'
+    feedback.textContent = 'Envoi non confirmé. Vos réponses sont conservées ici. Réessayez ou appelez-nous au numéro indiqué en haut de page.'
+  } finally {
+    submit.disabled = false
+    feedback.focus()
+  }
+}
+if (production) {
+  get('preview-hint').remove()
+  submit.textContent = 'Envoyer ma demande'
+}
+submit.disabled = false

@@ -72,6 +72,18 @@ if ('IntersectionObserver' in window) {
 
 const dialog = document.querySelector('dialog')
 const project = get('project')
+document.querySelector('.online-contact').addEventListener('click', () => {
+  try {
+    // Transfert à la page contact dans le même onglet, sans données dans l'URL.
+    sessionStorage.setItem('habitontoit-project', JSON.stringify({
+      project: project.value,
+      town: get('town').value.trim(),
+      details: get('project-details').value.trim()
+    }))
+  } catch {
+    // Le lien fonctionne également si le navigateur refuse le stockage.
+  }
+})
 const hints = {
   solaire: 'Si vous la connaissez, indiquez votre consommation annuelle en kWh.',
   borne: 'Vous pouvez préciser le modèle de votre véhicule et vos kilomètres par jour.',

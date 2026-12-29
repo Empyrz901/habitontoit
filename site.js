@@ -32,11 +32,11 @@ get('back').onclick = () => changePanorama(-1)
 get('forward').onclick = () => changePanorama(1)
 
 const photos = [
-  ['toiture-tuiles', 'Installation de 5 kW'],
-  ['panneaux-maison-enduit', 'Réalisation d’une installation de 9 kW sur toiture'],
+  ['toiture-tuiles', 'Installation de 5 kWc'],
+  ['panneaux-maison-enduit', 'Réalisation d’une installation de 9 kWc sur toiture'],
   ['toit-plat', 'Installation sur toit plat'],
-  ['toiture-deux-pans', 'Réalisation d’une installation de 9 kW'],
-  ['balcon', 'Installation photovoltaïque de 3 kW (6 panneaux)'],
+  ['toiture-deux-pans', 'Réalisation d’une installation de 9 kWc'],
+  ['balcon', 'Installation photovoltaïque de 3 kWc (6 panneaux)'],
   ['onduleur', 'Onduleur centralisé Fronius avec une batterie de stockage de 5 kWh'],
   ['tableau', 'Tableau \u00e9lectrique']
 ]

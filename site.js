@@ -18,10 +18,10 @@ document.addEventListener('keydown', event => {
 
 const photos = [
   ['toiture-tuiles', 'Installation de 5 kWc'],
-  ['panneaux-maison-enduit', 'Réalisation d’une installation de 9 kWc sur toiture'],
+  ['panneaux-maison-enduit', 'Installation de 9 kWc sur toiture'],
   ['chantier-fourgon', 'Installation de 12 kWc sur toiture en tuiles'],
   ['toit-plat', 'Installation sur toit plat'],
-  ['toiture-deux-pans', 'Réalisation d’une installation de 9 kWc'],
+  ['toiture-deux-pans', 'Installation de 9 kWc'],
   ['balcon', 'Installation photovoltaïque de 3 kWc (6 panneaux)'],
   ['onduleur', 'Onduleur centralisé Fronius avec une batterie de stockage de 5 kWh'],
   ['tableau', 'Tableau \u00e9lectrique']
@@ -103,8 +103,8 @@ document.querySelector('.online-contact').addEventListener('click', () => {
   }
 })
 const hints = {
-  solaire: 'Précisez votre consommation annuelle en kWh si vous la connaissez, vos heures de consommation et si vous souhaitez comparer les options avec et sans batterie.',
-  borne: 'Vous pouvez préciser le modèle de votre véhicule et vos kilomètres par jour.',
+  solaire: 'Indiquez vos heures de consommation et, si vous la connaissez, votre consommation annuelle en kWh. Souhaitez-vous comparer les solutions avec et sans batterie ?',
+  borne: 'Vous pouvez préciser le modèle de votre véhicule et la distance parcourue chaque jour.',
   climatisation: 'Précisez les pièces à rafraîchir et leur surface approximative.',
   electricite: 'Décrivez les travaux à réaliser ou le problème rencontré.'
 }

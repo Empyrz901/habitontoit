@@ -11,7 +11,7 @@ header,figcaption{justify-content:space-between}
 header{position:absolute;inset:0 var(--pad) auto;z-index:2;height:100px;color:white;border-bottom:1px solid #ffffff45}
 .brand{height:94%;flex:none}
 .brand img{height:100%;width:auto;border-radius:8px}
-nav{gap:clamp(20px,2.4vw,46px);font-size:15px}
+nav{gap:clamp(14px,1.7vw,32px);font-size:15px}
 nav a{font-weight:650}
 nav a:hover,.actions a:hover,dialog a:hover{text-decoration:underline;text-underline-offset:6px}
 .phone,.quote{border-radius:50px;padding:15px 24px;gap:12px;width:fit-content;transition:background .2s,color .2s}
@@ -149,3 +149,9 @@ figcaption button{width:44px;height:44px}
 html{scroll-behavior:auto}
 *{transition:none!important}
 }
+
+#climatisation{border-top:1px solid #dae1e1}
+#climatisation h2{margin-bottom:20px}
+.cooling-options{margin:0 0 28px}
+.cooling-options article{padding:22px;border-top:2px solid var(--sun);background:var(--paper)}
+.cooling-options p{margin:12px 0 0}

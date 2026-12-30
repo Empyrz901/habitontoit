@@ -29,7 +29,7 @@ const photos = [
   ['toiture-panneaux-noirs', 'Extension photovoltaïque de 4 kWc et pose d’une batterie de 10 kWh à Torpes (25320)'],
   ['stockage-aps', 'Installation photovoltaïque de 11 kWc sur toiture avec batterie de 10 kWh à La Bretenière (39700)'],
   ['panneaux-toiture-terrasse', 'Installation de 8 kWc sur toiture plate à Besançon (25000)'],
-  ['panneaux-toit-gravillons', 'Panneaux photovoltaïques sur toiture plate gravillonnée']
+  ['panneaux-toit-gravillons', 'Installation de 9 kWc sur deux toitures à Dannemarie-sur-Crète (25410)']
 ]
 const coverPhoto = 'chantier-fourgon'
 const homePhotos = [

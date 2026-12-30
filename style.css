@@ -27,7 +27,7 @@ footer .phone{padding:0}
 .links{display:flex;flex-wrap:wrap;gap:0 24px;font-size:15px}
 footer a:hover{text-decoration:underline}
 section{padding:clamp(68px,7.5vw,125px) var(--pad)}
-#accueil{isolation:isolate;position:relative;color:white;display:flex;align-items:center;min-height:clamp(660px,51vw,870px);padding-block:155px 85px;background:#132b33}
+#accueil{isolation:isolate;position:relative;color:white;display:flex;align-items:center;min-height:clamp(660px,51vw,870px);padding-block:155px 154px;background:#132b33}
 #panorama,#accueil:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 #panorama{object-fit:cover}
 #accueil:after{content:"";z-index:-1;background:linear-gradient(90deg,rgba(4,21,28,.8),rgba(6,23,30,.54) 33%,transparent 67%),linear-gradient(#101c2c88,transparent 32%,transparent 66%,#05151e66)}
@@ -46,6 +46,7 @@ p{font-size:18px;max-width:520px;margin:0 0 32px}
 .quote:after{content:"\2192";font:24px/1 Arial;margin-left:8px}
 .quote:hover{background:#ffdc79}
 .slides{position:absolute;bottom:42px;right:var(--pad);gap:12px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.home-caption{position:absolute;bottom:calc(100% + 10px);right:0;width:max-content;max-width:min(360px,100vw - 2 * var(--pad));padding:5px 10px;border-radius:6px;background:#102d31e8;color:white;font-size:13px;line-height:1.35}
 .track{width:88px;background:#ffffff65;height:2px}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .track div{width:9.09%;height:100%;background:var(--sun);transition:width .25s}
@@ -122,7 +123,7 @@ article img:not(.borne){max-height:380px}
 @media(max-width:720px){
 :root{--pad:5.5vw}
 header .phone{font-size:0;gap:0;padding:10px}
-#accueil{min-height:700px;padding-block:220px 104px;align-items:end}
+#accueil{min-height:700px;padding-block:220px 156px;align-items:end}
 #panorama{object-position:61% center}
 #accueil:after{background:linear-gradient(#081d2baa,transparent 24%,#051c29a6 46%,#061823eb)}
 h1{font-size:10.3vw;margin:16px 0 22px}
@@ -130,6 +131,7 @@ h1{font-size:10.3vw;margin:16px 0 22px}
 .actions{gap:20px;flex-direction:column;align-items:start}
 .actions a{font-size:15px}
 .slides{left:var(--pad)}
+.home-caption{left:0;right:auto}
 #back{margin-left:auto}
 aside{padding-block:26px;gap:18px 10px}
 aside div{font-size:13px;gap:8px}

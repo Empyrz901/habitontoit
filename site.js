@@ -47,7 +47,8 @@ function updateHomeCounter() {
   const total = homePhotos.length
   get('counter').textContent = String(number).padStart(2, '0')
   get('photo-total').textContent = String(total).padStart(2, '0')
-  get('photo-status').textContent = 'Photo ' + number + ' sur ' + total + '. ' + homePhotos[panoramaIndex][1]
+  get('photo-status').textContent = 'Photo ' + number + ' sur ' + total + '. '
+  get('home-caption-text').textContent = homePhotos[panoramaIndex][1]
   document.querySelector('.track div').style.width = number * 100 / total + '%'
 }
 function changePanorama(step) {

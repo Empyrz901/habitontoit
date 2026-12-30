@@ -105,19 +105,23 @@ fi
 
 # Préserver les fichiers remplacés en dehors de public_html. Publier l'accueil en dernier.
 backup="$state/backup-$revision"
+if [[ "$branch" == production && -f "$template" ]] && ! cmp -s "$stage/contact/index.html" "$template"; then
+  mkdir -p "$backup/contact"
+  cp -pn "$template" "$backup/contact/index.html"
+fi
 for file in "${files[@]}" index.html; do
-  # Le modèle privé WordPress doit pouvoir être restauré comme les fichiers publics.
+  # WordPress garde la route /contact/ et son formulaire Kadence en production.
+  # Son extension lit le modèle privé, sans créer de dossier public_html/contact.
   if [[ "$branch" == production && "$file" == contact/index.html ]]; then
-    target="$template"
-  else
-    target="$root/$file"
+    mv -T "$stage/$file" "$state/contact.html"
+    continue
   fi
-  if [[ -f "$target" ]]; then
-    cmp -s "$stage/$file" "$target" && continue
+  if [[ -f "$root/$file" ]]; then
+    cmp -s "$stage/$file" "$root/$file" && continue
     mkdir -p "$backup/$(dirname "$file")"
-    cp -pn "$target" "$backup/$file"
+    cp -pn "$root/$file" "$backup/$file"
   fi
-  mv -T "$stage/$file" "$target"
+  mv -T "$stage/$file" "$root/$file"
 done
 printf '%s\n' "$revision" > "$stage/published"
 mv -T "$stage/published" "$state/published"

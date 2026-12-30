@@ -30,37 +30,57 @@ document.addEventListener('keydown', event => {
   }
 })
 
-const panoramas = ['soleil', 'toiture-deux-pans', 'panneaux-solaires']
-let panoramaIndex = 0
-function changePanorama(step) {
-  panoramaIndex = (panoramaIndex + step + panoramas.length) % panoramas.length
-  const image = get('panorama')
-  const name = panoramas[panoramaIndex]
-  const widths = panoramaIndex === 0 ? [1200, 1983] : [1280]
-  image.srcset = widths.map(w => 'images/' + name + '-' + w + '.webp ' + w + 'w').join(', ')
-  image.src = 'images/' + name + '-' + widths[widths.length - 1] + '.webp'
-  get('counter').textContent = String(panoramaIndex + 1).padStart(2, '0')
-  document.querySelector('.track div').style.width = (panoramaIndex + 1) * 100 / panoramas.length + '%'
+const photos = [
+  ['toiture-tuiles', 'Installation de 5 kWc'],
+  ['panneaux-maison-enduit', 'Réalisation d’une installation de 9 kWc sur toiture'],
+  ['chantier-fourgon', 'Installation de 12 kWc sur toiture en tuiles'],
+  ['toit-plat', 'Installation sur toit plat'],
+  ['toiture-deux-pans', 'Réalisation d’une installation de 9 kWc'],
+  ['balcon', 'Installation photovoltaïque de 3 kWc (6 panneaux)'],
+  ['onduleur', 'Onduleur centralisé Fronius avec une batterie de stockage de 5 kWh'],
+  ['tableau', 'Tableau \u00e9lectrique']
+]
+const coverPhoto = 'chantier-fourgon'
+const homePhotos = [
+  ['accueil-panneaux-noirs', photos.find(([file]) => file === coverPhoto)[1]],
+  ...photos.filter(([file]) => file !== coverPhoto),
+  ['panneaux-solaires', 'Panneaux photovoltaïques sur toiture'],
+  ['borne-recharge', 'Borne de recharge sur un pilier extérieur'],
+  ['coffret-electrique', 'Coffret électrique avec circuits repérés']
+]
+
+function setPhoto(image, file, description) {
+  image.srcset = [640, 1280].map(width => 'images/' + file + '-' + width + '.webp ' + width + 'w').join(', ')
+  image.src = 'images/' + file + '-1280.webp'
+  image.alt = description
 }
+
+let panoramaIndex = 0
+function updateHomeCounter() {
+  const number = panoramaIndex + 1
+  const total = homePhotos.length
+  get('counter').textContent = String(number).padStart(2, '0')
+  get('photo-total').textContent = String(total).padStart(2, '0')
+  get('photo-status').textContent = 'Photo ' + number + ' sur ' + total + '. '
+  get('home-caption-text').textContent = homePhotos[panoramaIndex][1]
+  document.querySelector('.track div').style.width = number * 100 / total + '%'
+}
+function changePanorama(step) {
+  panoramaIndex = (panoramaIndex + step + homePhotos.length) % homePhotos.length
+  const image = get('panorama')
+  image.fetchPriority = 'auto'
+  setPhoto(image, ...homePhotos[panoramaIndex])
+  updateHomeCounter()
+}
+updateHomeCounter()
 get('back').onclick = () => changePanorama(-1)
 get('forward').onclick = () => changePanorama(1)
 
-const photos = [
-  ['toiture-tuiles', 'Panneaux sur toiture en tuiles'],
-  ['toit-plat', 'Installation sur toit plat'],
-  ['toiture-deux-pans', 'Maison \u00e0 deux pans'],
-  ['balcon', 'Panneaux au-dessus du balcon'],
-  ['onduleur', 'Onduleur et protections \u00e9lectriques'],
-  ['tableau', 'Tableau \u00e9lectrique']
-]
 let current = 0
 function slide(step) {
   current = (current + step + photos.length) % photos.length
   const [file, description] = photos[current]
-  const image = get('photo')
-  image.srcset = [640, 1280].map(w => 'images/' + file + '-' + w + '.webp ' + w + 'w').join(', ')
-  image.src = 'images/' + file + '-1280.webp'
-  get('photo').alt = description
+  setPhoto(get('photo'), file, description)
   get('caption').textContent = description
 }
 get('prev').onclick = () => slide(-1)
@@ -83,31 +103,61 @@ if ('IntersectionObserver' in window) {
 }
 
 const dialog = document.querySelector('dialog')
+const project = get('project')
+document.querySelector('.online-contact').addEventListener('click', () => {
+  try {
+    // Transfert à la page contact dans le même onglet, sans données dans l'URL.
+    sessionStorage.setItem('habitontoit-project', JSON.stringify({
+      project: project.value,
+      town: get('town').value.trim(),
+      details: get('project-details').value.trim()
+    }))
+  } catch {
+    // Le lien fonctionne également si le navigateur refuse le stockage.
+  }
+})
+const hints = {
+  solaire: 'Précisez votre consommation annuelle en kWh si vous la connaissez, vos heures de consommation et si vous souhaitez comparer les options avec et sans batterie.',
+  borne: 'Vous pouvez préciser le modèle de votre véhicule et vos kilomètres par jour.',
+  climatisation: 'Précisez les pièces à rafraîchir et leur surface approximative.',
+  electricite: 'Décrivez les travaux à réaliser ou le problème rencontré.'
+}
+
 function prepare() {
   const town = get('town').value.trim()
-  const location = town ? ' \u00e0 ' + town : ''
-  const message = 'Bonjour, je souhaite un devis pour mon projet \u00ab ' + get('project').value + ' \u00bb' + location + '. Pouvez-vous me rappeler ? Merci.'
+  const details = get('project-details').value.trim()
+  const location = town ? ' à ' + town : ''
+  const projectName = project.selectedOptions[0].textContent
+  const lines = [
+    'Bonjour, je souhaite une étude personnalisée pour mon projet « ' + projectName + ' »' + location + '.',
+    details,
+    'Pouvez-vous me rappeler ? Merci.'
+  ]
+  const message = lines.filter(Boolean).join('\n')
   get('message').value = message
   get('sms').href = 'sms:+33648042171?body=' + encodeURIComponent(message)
-  get('copy').textContent = 'Copier le texte'
+  get('project-hint').textContent = hints[project.value]
+  get('copy-status').textContent = ''
 }
-get('town').oninput = get('project').onchange = prepare
+
+dialog.addEventListener('input', prepare)
 document.querySelectorAll('button.quote').forEach(button => {
   button.onclick = () => {
-    const article = button.closest('article')
-    if (article) get('project').selectedIndex = [...document.querySelectorAll('article')].indexOf(article)
+    if (button.dataset.project) project.value = button.dataset.project
+    get('message-preview').open = false
     prepare()
     dialog.showModal()
   }
 })
 get('close').onclick = () => dialog.close()
 get('copy').onclick = async () => {
+  const message = get('message')
   try {
-    await navigator.clipboard.writeText(get('message').value)
-    get('copy').textContent = 'Texte copi\u00e9'
+    await navigator.clipboard.writeText(message.value)
+    get('copy-status').textContent = 'Message copié.'
   } catch {
-    get('message').select()
-    get('copy').textContent = 'Copiez la s\u00e9lection'
+    message.focus()
+    message.select()
+    get('copy-status').textContent = 'Copiez le texte sélectionné avec votre appareil.'
   }
 }
-

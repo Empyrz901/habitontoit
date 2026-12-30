@@ -26,7 +26,8 @@ const photos = [
   ['onduleur', 'Onduleur centralisé Fronius et batterie de stockage de 5 kWh (Besançon, 25000)'],
   ['tableau', 'Tableau électrique (Quetigny, 21800)'],
   ['batterie-montarlot', 'Batterie de 10 kWh et son chargeur pour une installation solaire de 3 kWc sur toiture (Montarlot-lès-Rioz, 70190)'],
-  ['toiture-panneaux-noirs', 'Extension photovoltaïque de 4 kWc et pose d’une batterie de 10 kWh à Torpes (25320)']
+  ['toiture-panneaux-noirs', 'Extension photovoltaïque de 4 kWc et pose d’une batterie de 10 kWh à Torpes (25320)'],
+  ['stockage-aps', 'Système de stockage solaire APstorage avec batterie']
 ]
 const coverPhoto = 'chantier-fourgon'
 const homePhotos = [

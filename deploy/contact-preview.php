@@ -42,7 +42,7 @@ try {
     require $private . '/vendor/autoload.php';
 
     // Limiter les envois par IP sans conserver le contenu du formulaire.
-    $key = hash_hmac('sha256', $_SERVER['REMOTE_ADDR'], $config['password']);
+    $key = hash_hmac('sha256', $_SERVER['REMOTE_ADDR'], $config['limitKey'] ?? $config['password']);
     $file = fopen($private . '/limits/' . $key, 'c+');
     if (!$file || !flock($file, LOCK_EX)) {
         respond(503);
@@ -59,14 +59,18 @@ try {
     fclose($file);
 
     $mail = new PHPMailer(true);
-    $mail->isSMTP();
-    $mail->Host = $config['host'];
-    $mail->Port = 465;
-    $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-    $mail->SMTPAuth = true;
-    $mail->Username = $config['username'];
-    $mail->Password = $config['password'];
-    $mail->Timeout = 10;
+    if ($config['host'] === 'local') {
+        $mail->isMail();
+    } else {
+        $mail->isSMTP();
+        $mail->Host = $config['host'];
+        $mail->Port = 465;
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+        $mail->SMTPAuth = true;
+        $mail->Username = $config['username'];
+        $mail->Password = $config['password'];
+        $mail->Timeout = 10;
+    }
     $mail->CharSet = 'UTF-8';
     $mail->setFrom($config['username'], 'Habitontoit');
     $mail->addAddress($config['recipient']);

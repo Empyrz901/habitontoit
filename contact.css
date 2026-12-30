@@ -1,7 +1,5 @@
 body{background:var(--paper)}
 header{position:relative;inset:auto;padding:0 var(--pad);background:var(--ink)}
-.brand{height:94%}
-.brand img{height:100%;width:auto;border-radius:8px}
 nav a[aria-current]{border-bottom:3px solid var(--sun)}
 main{
   display:grid;

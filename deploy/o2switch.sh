@@ -52,14 +52,20 @@ if [[ ${1:-} == --update ]]; then
   fi
 fi
 revision=$(git rev-parse --verify 'HEAD^{commit}')
-template="$state/contact.html"
-if [[ "$branch" == main ]]; then
-  template="$root/contact/index.html"
+contactReady=false
+if [[ -s "$state/smtp.json" && -s "$state/vendor/autoload.php" && -d "$state/limits" ]]; then
+  contactReady=true
+elif [[ "$branch" == main || -e "$root/contact/index.html" ]]; then
+  echo "Configuration contact absente : publication interrompue" >&2
+  exit 1
 fi
-# Un ancien script a pu marquer la révision publiée sans copier le formulaire.
-if [[ -f "$state/published" && $(cat "$state/published") == "$revision" &&
-      -s "$template" && -s "$root/contact.js" && -s "$root/contact.css" ]]; then
-  exit 0
+if [[ -f "$state/published" && $(cat "$state/published") == "$revision" && -s "$root/contact.css" ]]; then
+  if [[ "$contactReady" == false ]]; then
+    exit 0
+  fi
+  if [[ -s "$root/contact/index.html" && -s "$root/contact/form.js" && -s "$root/contact/send.php" ]]; then
+    exit 0
+  fi
 fi
 
 stage=$(mktemp -d "$state/stage.XXXXXXXX")
@@ -69,7 +75,7 @@ files=()
 while IFS= read -r -d '' entry; do
   file=${entry#*$'\t'}
   case "$file" in
-    contact/index.html|contact.js|contact.css) ;;
+    contact.css) ;;
     index.html|site.js|style.css|manrope.woff2|manrope-license.txt|robots.txt|sitemap-habitontoit.xml|llms.txt|apple-touch-icon.png|favicon.png|soleil.jpg|[1-8].jpg) ;;
     *) [[ "$file" =~ ^images/[a-zA-Z0-9_-]+\.(webp|jpg|png|avif)$ ]] || continue ;;
   esac
@@ -85,13 +91,28 @@ while IFS= read -r -d '' entry; do
   fi
 done < "$stage/manifest"
 
-for file in index.html style.css site.js manrope.woff2 contact/index.html contact.js contact.css; do
+for file in index.html style.css site.js manrope.woff2 contact.css; do
   [[ -s "$stage/$file" ]] || { echo "Fichier indispensable absent : $file" >&2; exit 1; }
 done
 if [[ "$branch" == main ]]; then
-  [[ ! -L "$root/contact" ]] || { echo "Dossier contact lié" >&2; exit 1; }
-  if [[ ! -d "$root/contact" ]]; then
-    (umask 022; mkdir "$root/contact")
+  [[ ! -L "$root/.htaccess" ]] || exit 1
+  if [[ ! -f "$root/.htaccess" ]] || ! grep -q '# Habitontoit preview HTTPS' "$root/.htaccess"; then
+    cat > "$stage/.htaccess" <<'APACHE'
+# Habitontoit preview HTTPS
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://preview.habitontoit.fr%{REQUEST_URI} [R=308,L,NE]
+</IfModule>
+# End Habitontoit preview HTTPS
+
+APACHE
+    if [[ -f "$root/.htaccess" ]]; then
+      cat "$root/.htaccess" >> "$stage/.htaccess"
+    fi
+    chmod 644 "$stage/.htaccess"
+    files=(.htaccess "${files[@]}")
   fi
   # Garder la prévisualisation accessible aux robots pour qu'ils lisent le noindex.
   sed -i '/<meta name="robots"/d; /<head>/a\<meta name="robots" content="noindex,follow">' "$stage/index.html"
@@ -105,17 +126,30 @@ fi
 
 # Préserver les fichiers remplacés en dehors de public_html. Publier l'accueil en dernier.
 backup="$state/backup-$revision"
-if [[ "$branch" == production && -f "$template" ]] && ! cmp -s "$stage/contact/index.html" "$template"; then
-  mkdir -p "$backup/contact"
-  cp -pn "$template" "$backup/contact/index.html"
+if [[ "$contactReady" == true ]]; then
+  [[ ! -L "$root/contact" ]] || exit 1
+  mkdir -m 755 "$stage/contact"
+  git cat-file blob "$revision:contact/index.html" > "$stage/contact/index.html"
+  git cat-file blob "$revision:contact.js" > "$stage/contact/form.js"
+  git cat-file blob "$revision:deploy/contact.php" > "$stage/contact/send.php"
+  if [[ "$branch" == main ]]; then
+    sed -i 's/max-image-preview:large/noindex,follow/' "$stage/contact/index.html"
+    grep -q 'name="robots" content="noindex,follow"' "$stage/contact/index.html"
+  fi
+  php -l "$stage/contact/send.php" >/dev/null
+  for target in send.php form.js index.html; do
+    [[ -s "$stage/contact/$target" && ! -L "$root/contact/$target" ]] || exit 1
+    chmod 644 "$stage/contact/$target"
+  done
+  # Publier le dossier complet en une seule fois lors de la sortie de WordPress.
+  if [[ ! -e "$root/contact" ]]; then
+    mv -T "$stage/contact" "$root/contact"
+  else
+    [[ -d "$root/contact" ]] || exit 1
+    files=(contact/send.php contact/form.js "${files[@]}" contact/index.html)
+  fi
 fi
 for file in "${files[@]}" index.html; do
-  # WordPress garde la route /contact/ et son formulaire Kadence en production.
-  # Son extension lit le modèle privé, sans créer de dossier public_html/contact.
-  if [[ "$branch" == production && "$file" == contact/index.html ]]; then
-    mv -T "$stage/$file" "$state/contact.html"
-    continue
-  fi
   if [[ -f "$root/$file" ]]; then
     cmp -s "$stage/$file" "$root/$file" && continue
     mkdir -p "$backup/$(dirname "$file")"

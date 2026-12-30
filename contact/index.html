@@ -6,7 +6,7 @@
 <title>Contact et devis solaire à Besançon | Habitontoit</title>
 <meta name="description" content="Contactez Habitontoit à Serre-les-Sapins pour un devis photovoltaïque, une borne de recharge ou des travaux d’électricité à Besançon et dans le Doubs.">
 <link rel="canonical" href="https://www.habitontoit.fr/contact/">
-<meta name="robots" content="noindex,follow">
+<meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#102d31">
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -26,9 +26,8 @@
     <h1>Parlons de <br>votre projet.</h1>
     <p>Panneaux solaires, borne de recharge ou travaux d’électricité ? Décrivez votre projet ou appelez-nous directement.</p>
     <a class="call" href="tel:+33648042171"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5l2 5-3 2q2 5 7 7l2-3 5 2v5Q4 22 3 3Z"/></svg>06 48 04 21 71</a>
-    <div class="hours">Du lundi au vendredi, de 8 h à 12 h et de 13 h à 18 h.</div>
   </div>
-  <form aria-labelledby="request-title" method="post" id="request" action="https://www.habitontoit.fr/contact/">
+  <form aria-labelledby="request-title" method="post" id="request" action="./send.php">
     <h2 id="request-title">Votre demande</h2>
     <p>Les champs marqués d’un astérisque sont obligatoires.</p>
     <div class="fields">
@@ -41,13 +40,12 @@
         </select>
       </label>
       <label>Commune<input id="town" maxlength="100" autocomplete="address-level2" placeholder="Ex. : Besançon"></label>
-      <label>Nom et prénom *<input id="name" name="kb_field_1" required autocomplete="name" maxlength="120"></label>
-      <label>E-mail *<input id="email" name="kb_field_0" type="email" required autocomplete="email" maxlength="254"></label>
+      <label>Nom et prénom *<input id="name" name="name" required autocomplete="name" maxlength="120"></label>
+      <label>E-mail *<input id="email" name="email" type="email" required autocomplete="email" maxlength="254"></label>
     </div>
     <label>Téléphone <span>(pour être rappelé)</span><input id="phone" type="tel" autocomplete="tel" maxlength="32"></label>
-    <label>Message *<textarea id="details" name="kb_field_2" required rows="4" maxlength="3000" placeholder="Quels travaux envisagez-vous et pour quand ?"></textarea></label>
-    <label hidden>Ne pas remplir<input type="text" name="_kb_verify_email" tabindex="-1" autocomplete="off"></label>
-    <!-- kadence -->
+    <label>Message *<textarea id="details" name="message" required rows="4" maxlength="3000" placeholder="Quels travaux envisagez-vous et pour quand ?"></textarea></label>
+    <label hidden>Ne pas remplir<input type="text" name="honeypot" tabindex="-1" autocomplete="off"></label>
     <button type="submit" disabled class="quote">Envoyer ma demande</button>
     <div id="feedback" role="status" tabindex="-1"></div>
     <noscript>Activez JavaScript pour envoyer le formulaire ou appelez-nous.</noscript>
@@ -59,6 +57,6 @@
   </figure>
 </main>
 <footer><a href="../">Accueil</a><div class="links"><a href="#top">Haut de page</a><a href="https://www.habitontoit.fr/about/">Mentions l&#xe9;gales</a></div><a class="phone" href="tel:+33648042171">Appeler le 06 48 04 21 71</a></footer>
-<script src="../contact.js?v=2"></script>
+<script src="./form.js?v=1"></script>
 </body>
 </html>

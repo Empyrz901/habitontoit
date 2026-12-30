@@ -8,20 +8,6 @@ nav.onclick = () => {
   get('menu').setAttribute('aria-expanded', false)
 }
 
-const legacyContact = document.querySelector('dialog a[href$="/contact/"]:not(.online-contact)')
-legacyContact?.addEventListener('click', () => {
-  const project = ['solaire', 'borne', 'electricite'][get('project').selectedIndex]
-  try {
-    sessionStorage.setItem('habitontoit-project', JSON.stringify({
-      project,
-      town: get('town').value.trim(),
-      details: ''
-    }))
-  } catch {
-    // Continuer vers le formulaire si le stockage est indisponible.
-  }
-})
-
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && nav.classList.contains('open')) {
     nav.classList.remove('open')
@@ -31,22 +17,23 @@ document.addEventListener('keydown', event => {
 })
 
 const photos = [
-  ['toiture-tuiles', 'Installation de 5 kWc'],
-  ['panneaux-maison-enduit', 'Réalisation d’une installation de 9 kWc sur toiture'],
-  ['chantier-fourgon', 'Installation de 12 kWc sur toiture en tuiles'],
-  ['toit-plat', 'Installation sur toit plat'],
-  ['toiture-deux-pans', 'Réalisation d’une installation de 9 kWc'],
-  ['balcon', 'Installation photovoltaïque de 3 kWc (6 panneaux)'],
-  ['onduleur', 'Onduleur centralisé Fronius avec une batterie de stockage de 5 kWh'],
-  ['tableau', 'Tableau \u00e9lectrique']
+  ['toiture-tuiles', 'Installation de 5 kWc (Quetigny, 21800)'],
+  ['panneaux-maison-enduit', 'Installation de 9 kWc sur toiture (Moncey, 25870)'],
+  ['chantier-fourgon', 'Installation de 12 kWc sur toiture en tuiles (Mercey-le-Grand, 25410)'],
+  ['toit-plat', 'Installation de 7 kWc sur toiture plate (Quetigny, 21800)'],
+  ['toiture-deux-pans', 'Installation de 9 kWc (Valdahon, 25800)'],
+  ['balcon', 'Installation photovoltaïque de 3 kWc (Besançon, 25000)'],
+  ['onduleur', 'Onduleur centralisé Fronius et batterie de stockage de 5 kWh (Besançon, 25000)'],
+  ['tableau', 'Tableau électrique (Quetigny, 21800)'],
+  ['batterie-montarlot', 'Batterie de 10 kWh et son chargeur pour une installation solaire de 3 kWc sur toiture (Montarlot-lès-Rioz, 70190)']
 ]
 const coverPhoto = 'chantier-fourgon'
 const homePhotos = [
   ['accueil-panneaux-noirs', photos.find(([file]) => file === coverPhoto)[1]],
   ...photos.filter(([file]) => file !== coverPhoto),
-  ['panneaux-solaires', 'Panneaux photovoltaïques sur toiture'],
-  ['borne-recharge', 'Borne de recharge sur un pilier extérieur'],
-  ['coffret-electrique', 'Coffret électrique avec circuits repérés']
+  ['panneaux-solaires', 'Installation photovoltaïque de 9 kWc sur toiture (Valdahon, 25800)'],
+  ['borne-recharge', 'Borne de recharge sur un pilier extérieur (Vorges-les-Pins, 25320)'],
+  ['coffret-electrique', 'Coffret électrique avec circuits repérés (Benusse, 25410)']
 ]
 
 function setPhoto(image, file, description) {
@@ -117,8 +104,8 @@ document.querySelector('.online-contact').addEventListener('click', () => {
   }
 })
 const hints = {
-  solaire: 'Précisez votre consommation annuelle en kWh si vous la connaissez, vos heures de consommation et si vous souhaitez comparer les options avec et sans batterie.',
-  borne: 'Vous pouvez préciser le modèle de votre véhicule et vos kilomètres par jour.',
+  solaire: 'Indiquez vos heures de consommation et, si vous la connaissez, votre consommation annuelle en kWh. Souhaitez-vous comparer les solutions avec et sans batterie ?',
+  borne: 'Vous pouvez préciser le modèle de votre véhicule et la distance parcourue chaque jour.',
   climatisation: 'Précisez les pièces à rafraîchir et leur surface approximative.',
   electricite: 'Décrivez les travaux à réaliser ou le problème rencontré.'
 }

@@ -158,3 +158,6 @@ html{scroll-behavior:auto}
 
 .credential-link .credential-title{text-decoration:underline;text-underline-offset:3px}
 .credential-link:hover{border-color:#365e46}
+
+.project-examples{margin-top:42px}
+.project-examples ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px 24px;margin:18px 0 0;padding-left:22px}

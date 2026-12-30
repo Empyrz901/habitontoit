@@ -116,7 +116,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
@@ -142,11 +142,28 @@
     <button id="forward" aria-label="Photo suivante">&#x2192;</button>
   </div>
 </section>
-<aside>
-  <div><span class="qualification"><span class="qualification-badges"><img class="qualification-logo" src="images/rge-qualipv.png" width="220" height="73" alt="RGE QualiPV"><span class="audit-badge"><img src="images/audit-vert.png" width="19" height="22" alt="">Audit vert</span></span><a href="https://www.qualit-enr.org/entreprises/habitontoit/"><small>Consulter le certificat sur Qualit’EnR</small></a></span></div>
-  <div><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Artisan local</div>
-  <div><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="m7 14-2 8 7-3 7 3-2-8M9 9l2 2 4-4"/></svg>Plus de 15 ans d&#x2019;exp&#xe9;rience</div>
-  <div><svg viewBox="0 0 24 24"><path d="M4 2h16v20H4ZM8 7h8M8 11h8M8 15h4"/></svg><span>Étude personnalisée selon votre consommation</span></div>
+<aside class="credentials" aria-label="Les engagements Habitontoit">
+  <div class="credential">
+    <span class="credential-visual qualification-badges">
+      <img class="qualification-logo" src="images/rge-qualipv.png" width="220" height="73" alt="RGE QualiPV">
+      <span class="audit-badge"><img src="images/audit-vert.png" width="19" height="22" alt="">Audit vert</span>
+    </span>
+    <a class="credential-title" href="https://www.qualit-enr.org/entreprises/habitontoit/">Consulter le certificat<span class="credential-detail">Sur Qualit’EnR</span></a>
+  </div>
+  <div class="credential">
+    <span class="credential-visual"><span class="credential-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 11 8-7 5 4M4 10v10h10v-4M7 20v-6h5v6M22 11c0 3-4 6-4 6s-4-3-4-6a4 4 0 1 1 8 0Z"/><circle cx="18" cy="11" r="1"/></svg></span></span>
+    <strong class="credential-title">Artisan local</strong>
+    <span class="credential-detail">Basé à Serre-les-Sapins</span>
+  </div>
+  <div class="credential">
+    <span class="credential-visual"><span class="credential-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m13 6-4 6h6l-4 6"/></svg></span></span>
+    <strong class="credential-title">Plus de 15 ans d’expérience</strong>
+  </div>
+  <div class="credential">
+    <span class="credential-visual"><span class="credential-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4m4 4V9m4 7V6m4 10V4"/></svg></span></span>
+    <strong class="credential-title">Étude personnalisée</strong>
+    <span class="credential-detail">Selon votre consommation</span>
+  </div>
 </aside>
 <section id="services">
   <div class="label">Nos services</div>

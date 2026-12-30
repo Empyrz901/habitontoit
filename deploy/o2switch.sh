@@ -87,6 +87,7 @@ if [[ "$branch" == main ]]; then
   if [[ ! -d "$root/contact" ]]; then
     (umask 022; mkdir "$root/contact")
   fi
+  sed -i 's|action="https://www.habitontoit.fr/contact/"|action="./send.php"|' "$stage/contact/index.html"
   # Activer le SMTP uniquement après la configuration privée de la préproduction.
   if [[ -s "$state/smtp.json" && -s "$state/vendor/autoload.php" ]]; then
     [[ ! -L "$root/contact/send.php" ]] || exit 1

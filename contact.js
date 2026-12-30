@@ -22,7 +22,7 @@ const feedback = get('feedback')
 const project = get('project')
 const details = get('details')
 const production = !!form.elements.namedItem('_kb_form_id')
-const preview = location.origin === 'https://preview.habitontoit.fr'
+if (!production) form.setAttribute('action', './send.php')
 
 try {
   const draft = JSON.parse(sessionStorage.getItem('habitontoit-project'))
@@ -62,47 +62,15 @@ async function sendRequest({ name, email, message, honeypot }) {
   return response.ok && (await response.json()).success === true
 }
 
-// Sur la préproduction, laisser la page officielle gérer le jeton Kadence et le POST.
-if (production && window.parent !== window) {
-  window.addEventListener('message', async event => {
-    if (event.origin !== 'https://preview.habitontoit.fr' || event.source !== window.parent ||
-        event.data?.type !== 'habitontoit-contact' || !event.ports[0]) return
-    try {
-      event.ports[0].postMessage(await sendRequest(event.data.fields))
-    } catch {
-      event.ports[0].postMessage(false)
-    }
-  }, { once: true })
-}
-
 async function sendFromPreview(fields) {
-  if (form.dataset.endpoint) {
-    const response = await fetch(form.dataset.endpoint, {
-      method: 'POST',
-      body: new URLSearchParams(fields),
-      mode: 'same-origin',
-      signal: AbortSignal.timeout(20000)
-    })
-    return response.ok && (await response.json()).success === true
-  }
-  const frame = document.createElement('iframe')
-  frame.hidden = true
-  frame.src = form.getAttribute('action')
-  const channel = new MessageChannel()
-  try {
-    return await new Promise(resolve => {
-      channel.port1.onmessage = event => resolve(event.data === true)
-      frame.onload = () => {
-        frame.contentWindow.postMessage({ type: 'habitontoit-contact', fields },
-          'https://www.habitontoit.fr', [channel.port2])
-      }
-      AbortSignal.timeout(25000).onabort = () => resolve(false)
-      document.body.append(frame)
-    })
-  } finally {
-    channel.port1.close()
-    frame.remove()
-  }
+  if (!form.dataset.endpoint) throw new Error('Envoi indisponible sur cet hébergement')
+  const response = await fetch(form.getAttribute('action'), {
+    method: 'POST',
+    body: new URLSearchParams(fields),
+    mode: 'same-origin',
+    signal: AbortSignal.timeout(20000)
+  })
+  return response.ok && (await response.json()).success === true
 }
 
 form.onsubmit = async event => {
@@ -118,7 +86,7 @@ form.onsubmit = async event => {
   feedback.removeAttribute('data-error')
   feedback.textContent = 'Envoi en cours…'
   try {
-    const sent = production ? await sendRequest(fields) : preview && await sendFromPreview(fields)
+    const sent = production ? await sendRequest(fields) : await sendFromPreview(fields)
     if (!sent) throw new Error()
     form.reset()
     feedback.textContent = 'Merci, votre demande a bien été envoyée. Nous vous répondrons par e-mail ou par téléphone.'
@@ -129,9 +97,5 @@ form.onsubmit = async event => {
     submit.disabled = false
     feedback.focus()
   }
-}
-// Les autres hébergements statiques ouvrent directement le formulaire officiel.
-if (!production && !preview && location.origin !== 'https://www.habitontoit.fr') {
-  location.replace(form.getAttribute('action'))
 }
 submit.disabled = false

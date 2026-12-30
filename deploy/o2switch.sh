@@ -52,7 +52,13 @@ if [[ ${1:-} == --update ]]; then
   fi
 fi
 revision=$(git rev-parse --verify 'HEAD^{commit}')
-if [[ -f "$state/published" && $(cat "$state/published") == "$revision" ]]; then
+template="$state/contact.html"
+if [[ "$branch" == main ]]; then
+  template="$root/contact/index.html"
+fi
+# Un ancien script a pu marquer la révision publiée sans copier le formulaire.
+if [[ -f "$state/published" && $(cat "$state/published") == "$revision" &&
+      -s "$template" && -s "$root/contact.js" && -s "$root/contact.css" ]]; then
   exit 0
 fi
 
@@ -128,6 +134,10 @@ fi
 
 # Préserver les fichiers remplacés en dehors de public_html. Publier l'accueil en dernier.
 backup="$state/backup-$revision"
+if [[ "$branch" == production && -f "$template" ]] && ! cmp -s "$stage/contact/index.html" "$template"; then
+  mkdir -p "$backup/contact"
+  cp -pn "$template" "$backup/contact/index.html"
+fi
 for file in "${files[@]}" index.html; do
   # WordPress garde la route /contact/ et son formulaire Kadence en production.
   # Son extension lit le modèle privé, sans créer de dossier public_html/contact.

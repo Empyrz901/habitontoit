@@ -103,7 +103,7 @@ document.querySelector('.online-contact').addEventListener('click', () => {
   }
 })
 const hints = {
-  solaire: 'Si vous la connaissez, indiquez votre consommation annuelle en kWh.',
+  solaire: 'Précisez votre consommation annuelle en kWh si vous la connaissez, vos heures de consommation et si vous souhaitez comparer les options avec et sans batterie.',
   borne: 'Vous pouvez préciser le modèle de votre véhicule et vos kilomètres par jour.',
   electricite: 'Décrivez les travaux à réaliser ou le problème rencontré.'
 }

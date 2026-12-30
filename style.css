@@ -128,7 +128,7 @@ header .phone{font-size:0;gap:0;padding:10px}
 #accueil{min-height:700px;padding-block:220px 156px;align-items:end}
 #panorama{object-position:61% center}
 #accueil:after{background:linear-gradient(#081d2baa,transparent 24%,#051c29a6 46%,#061823eb)}
-h1{font-size:10.3vw;margin:16px 0 22px}
+h1{font-size:9.4vw;margin:16px 0 22px}
 .intro p{font-size:17px;margin-bottom:26px}
 .actions{gap:20px;flex-direction:column;align-items:start}
 .actions a{font-size:15px}

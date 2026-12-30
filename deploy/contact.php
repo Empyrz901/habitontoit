@@ -16,7 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' && !$check) {
     header('Allow: POST');
     respond(405);
 }
-if (strtolower($_SERVER['HTTP_HOST'] ?? '') !== 'preview.habitontoit.fr') {
+$host = strtolower($_SERVER['HTTP_HOST'] ?? '');
+$preview = $host === 'preview.habitontoit.fr';
+if (!$preview && $host !== 'www.habitontoit.fr') {
     respond(403, 'host');
 }
 if (!$check) {
@@ -26,7 +28,7 @@ if (!$check) {
         respond(403, 'form_header');
     }
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-    if ($origin !== '' && $origin !== 'null' && $origin !== 'https://preview.habitontoit.fr') {
+    if ($origin !== '' && $origin !== 'null' && $origin !== 'https://' . $host) {
         respond(403, 'origin');
     }
 }
@@ -47,7 +49,7 @@ if (!$check && (field('honeypot', 0) !== '' || $name === '' || preg_match('/[\r\
     respond(422);
 }
 
-$private = dirname(__DIR__, 2) . '/.habitontoit-preview';
+$private = dirname(__DIR__, 2) . ($preview ? '/.habitontoit-preview' : '/.habitontoit');
 $phase = 'configuration';
 try {
     $config = json_decode(file_get_contents($private . '/smtp.json'), true, 8, JSON_THROW_ON_ERROR);
@@ -96,9 +98,11 @@ try {
     $mail->CharSet = 'UTF-8';
     $mail->setFrom($config['username'], 'Habitontoit');
     $mail->addAddress($config['recipient']);
-    $mail->addBCC($config['copy']);
+    if ($preview && !empty($config['copy'])) {
+        $mail->addBCC($config['copy']);
+    }
     $mail->addReplyTo($email, $name);
-    $mail->Subject = '[Préproduction] Demande de contact Habitontoit';
+    $mail->Subject = $preview ? '[Préproduction] Demande de contact Habitontoit' : 'formulaire de contact du site';
     $mail->Body = "Nom : $name\nE-mail : $email\n$message";
     if ($check) {
         respond(200, 'ready');

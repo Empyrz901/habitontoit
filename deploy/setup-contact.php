@@ -7,7 +7,12 @@ if (PHP_SAPI !== 'cli') {
 $private = $argv[1];
 require $private . '/vendor/autoload.php';
 $config = [];
-foreach (['host', 'username', 'password', 'recipient', 'copy'] as $key) {
+$keys = ['host', 'username', 'password', 'recipient'];
+$preview = basename($private) === '.habitontoit-preview';
+if ($preview) {
+    $keys[] = 'copy';
+}
+foreach ($keys as $key) {
     $config[$key] = rtrim((string) fgets(STDIN), "\r\n");
     if ($config[$key] === '') {
         exit(1);
@@ -16,8 +21,8 @@ foreach (['host', 'username', 'password', 'recipient', 'copy'] as $key) {
 if (!filter_var($config['host'], FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)
     || !filter_var($config['username'], FILTER_VALIDATE_EMAIL)
     || !filter_var($config['recipient'], FILTER_VALIDATE_EMAIL)
-    || !filter_var($config['copy'], FILTER_VALIDATE_EMAIL)
-    || strcasecmp($config['recipient'], $config['copy']) === 0) {
+    || ($preview && (!filter_var($config['copy'], FILTER_VALIDATE_EMAIL)
+        || strcasecmp($config['recipient'], $config['copy']) === 0))) {
     fwrite(STDERR, "Serveur ou adresses invalides.\n");
     exit(1);
 }

@@ -83,7 +83,9 @@ figcaption button{border-color:#bac6c6;flex:none}
 figcaption button:hover{background:var(--sun)}
 #avis{background:var(--paper);text-align:center}
 #avis [data-elfsight-app-lazy]{margin-bottom:32px}
-#avis .phone{margin:auto}
+.review-invite{margin:24px auto 20px;text-wrap:balance}
+.review-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 24px}
+.read-reviews{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 #faq{background:var(--ink);color:white}
 details{padding:22px 0;border-bottom:1px solid #ffffff40}
 details a{display:block;width:fit-content;min-height:44px;padding-block:10px;text-decoration:underline;text-underline-offset:3px}

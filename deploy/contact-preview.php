@@ -97,5 +97,12 @@ try {
     respond($mail->send() ? 200 : 502, 'delivery');
 } catch (Throwable $error) {
     error_log('Habitontoit contact: ' . $phase . ' / ' . get_class($error));
+    $reason = $error->getMessage();
+    foreach (array_filter([$config['password'] ?? '', $config['username'] ?? '',
+        $config['recipient'] ?? '', $config['copy'] ?? '', $email, $name]) as $value) {
+        $reason = str_replace($value, '[masqué]', $reason);
+    }
+    error_log(date('c') . ' ' . $phase . ' ' . str_replace(["\r", "\n"], ' ', $reason) . "\n",
+        3, $private . '/contact-errors.log');
     respond(502, $phase);
 }

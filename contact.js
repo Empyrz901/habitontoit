@@ -70,7 +70,13 @@ async function sendFromPreview(fields) {
     mode: 'same-origin',
     signal: AbortSignal.timeout(20000)
   })
-  return response.ok && (await response.json()).success === true
+  const result = await response.json()
+  if (!response.ok || result.success !== true) {
+    const error = new Error('Envoi refusé')
+    error.code = result.code || String(response.status)
+    throw error
+  }
+  return true
 }
 
 form.onsubmit = async event => {
@@ -90,9 +96,15 @@ form.onsubmit = async event => {
     if (!sent) throw new Error()
     form.reset()
     feedback.textContent = 'Merci, votre demande a bien été envoyée. Nous vous répondrons par e-mail ou par téléphone.'
-  } catch {
+  } catch (error) {
     feedback.dataset.error = 'true'
-    feedback.textContent = 'Envoi non confirmé. Vos réponses sont conservées ici. Réessayez ou appelez-nous au numéro indiqué en haut de page.'
+    const errors = {
+      rate_limit: 'Plusieurs essais ont été effectués récemment. Patientez dix minutes avant de réessayer.',
+      delivery: 'Le serveur mail a refusé l’envoi. Réessayez plus tard ou appelez-nous.',
+      '422': 'Le serveur a refusé les informations du formulaire. Vérifiez vos coordonnées et votre message.'
+    }
+    feedback.textContent = (errors[error.code] || 'Envoi non confirmé. Réessayez ou appelez-nous au numéro indiqué en haut de page.') +
+      ' Vos réponses sont conservées ici.' + (error.code ? ' (Référence : ' + error.code + ')' : '')
   } finally {
     submit.disabled = false
     feedback.focus()

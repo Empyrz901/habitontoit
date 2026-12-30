@@ -87,6 +87,15 @@ if [[ "$branch" == main ]]; then
   if [[ ! -d "$root/contact" ]]; then
     (umask 022; mkdir "$root/contact")
   fi
+  # Activer le SMTP uniquement après la configuration privée de la préproduction.
+  if [[ -s "$state/smtp.json" && -s "$state/vendor/autoload.php" ]]; then
+    [[ ! -L "$root/contact/send.php" ]] || exit 1
+    git cat-file blob "$revision:deploy/contact-preview.php" > "$stage/contact/send.php"
+    chmod 644 "$stage/contact/send.php"
+    files=(contact/send.php "${files[@]}")
+    sed -i 's/id="request" action=/id="request" data-endpoint=".\/send.php" action=/' "$stage/contact/index.html"
+    grep -q 'data-endpoint="./send.php"' "$stage/contact/index.html"
+  fi
   # Garder la prévisualisation accessible aux robots pour qu'ils lisent le noindex.
   sed -i '/<meta name="robots"/d; /<head>/a\<meta name="robots" content="noindex,follow">' "$stage/index.html"
   grep -q 'name="robots" content="noindex,follow"' "$stage/index.html"

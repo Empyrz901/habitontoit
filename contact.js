@@ -76,6 +76,15 @@ if (production && window.parent !== window) {
 }
 
 async function sendFromPreview(fields) {
+  if (form.dataset.endpoint) {
+    const response = await fetch(form.dataset.endpoint, {
+      method: 'POST',
+      body: new URLSearchParams(fields),
+      mode: 'same-origin',
+      signal: AbortSignal.timeout(20000)
+    })
+    return response.ok && (await response.json()).success === true
+  }
   const frame = document.createElement('iframe')
   frame.hidden = true
   frame.src = form.getAttribute('action')

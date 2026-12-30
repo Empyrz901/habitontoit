@@ -32,7 +32,7 @@ section{padding:clamp(68px,7.5vw,125px) var(--pad)}
 #panorama{object-fit:cover}
 #accueil:after{content:"";z-index:-1;background:linear-gradient(90deg,rgba(4,21,28,.8),rgba(6,23,30,.54) 33%,transparent 67%),linear-gradient(#101c2c88,transparent 32%,transparent 66%,#05151e66)}
 .location{gap:9px;font-weight:650;font-size:16px}
-#panorama:not([src*="soleil"])+.intro{ text-shadow:0 1px 5px #081822 }
+.intro{ text-shadow:0 1px 5px #081822 }
 .actions button{text-shadow:none}
 h1,h2,h3{margin:0;font-weight:750;line-height:1.06;letter-spacing:-.055em}
 h1{font-size:clamp(66px,6.1vw,100px);margin:22px 0 25px}

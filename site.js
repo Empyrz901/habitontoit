@@ -16,13 +16,13 @@ document.addEventListener('keydown', event => {
   }
 })
 
-const panoramas = ['soleil', 'toiture-deux-pans', 'panneaux-solaires']
+const panoramas = ['accueil-panneaux-noirs', 'toiture-deux-pans', 'panneaux-solaires']
 let panoramaIndex = 0
 function changePanorama(step) {
   panoramaIndex = (panoramaIndex + step + panoramas.length) % panoramas.length
   const image = get('panorama')
   const name = panoramas[panoramaIndex]
-  const widths = panoramaIndex === 0 ? [1200, 1983] : [1280]
+  const widths = panoramaIndex === 0 ? [640, 1280] : [1280]
   image.srcset = widths.map(w => 'images/' + name + '-' + w + '.webp ' + w + 'w').join(', ')
   image.src = 'images/' + name + '-' + widths[widths.length - 1] + '.webp'
   get('counter').textContent = String(panoramaIndex + 1).padStart(2, '0')
@@ -34,7 +34,7 @@ get('forward').onclick = () => changePanorama(1)
 const photos = [
   ['toiture-tuiles', 'Installation de 5 kWc'],
   ['panneaux-maison-enduit', 'Réalisation d’une installation de 9 kWc sur toiture'],
-  ['chantier-fourgon', 'Installation de 12 kWc'],
+  ['chantier-fourgon', 'Installation de 12 kWc sur toiture en tuiles'],
   ['toit-plat', 'Installation sur toit plat'],
   ['toiture-deux-pans', 'Réalisation d’une installation de 9 kWc'],
   ['balcon', 'Installation photovoltaïque de 3 kWc (6 panneaux)'],

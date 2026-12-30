@@ -35,7 +35,7 @@ section{padding:clamp(68px,7.5vw,125px) var(--pad)}
 .intro{ text-shadow:0 1px 5px #081822 }
 .actions button{text-shadow:none}
 h1,h2,h3{margin:0;font-weight:750;line-height:1.06;letter-spacing:-.055em}
-h1{font-size:clamp(48px,5.4vw,86px);margin:22px 0 25px}
+h1{text-wrap:balance;font-size:clamp(48px,5.4vw,86px);margin:22px 0 25px}
 p{font-size:18px;max-width:520px;margin:0 0 32px}
 .intro p{font-size:clamp(18px,1.38vw,22px);max-width:27em;line-height:1.55;margin-bottom:36px}
 .actions{gap:32px}

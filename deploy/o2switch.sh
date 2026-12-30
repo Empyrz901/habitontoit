@@ -52,7 +52,13 @@ if [[ ${1:-} == --update ]]; then
   fi
 fi
 revision=$(git rev-parse --verify 'HEAD^{commit}')
-if [[ -f "$state/published" && $(cat "$state/published") == "$revision" ]]; then
+template="$state/contact.html"
+if [[ "$branch" == main ]]; then
+  template="$root/contact/index.html"
+fi
+# Un ancien script a pu marquer la révision publiée sans copier le formulaire.
+if [[ -f "$state/published" && $(cat "$state/published") == "$revision" &&
+      -s "$template" && -s "$root/contact.js" && -s "$root/contact.css" ]]; then
   exit 0
 fi
 
@@ -100,18 +106,18 @@ fi
 # Préserver les fichiers remplacés en dehors de public_html. Publier l'accueil en dernier.
 backup="$state/backup-$revision"
 for file in "${files[@]}" index.html; do
-  # WordPress garde la route /contact/ et son formulaire Kadence en production.
-  # Son extension lit le modèle privé, sans créer de dossier public_html/contact.
+  # Le modèle privé WordPress doit pouvoir être restauré comme les fichiers publics.
   if [[ "$branch" == production && "$file" == contact/index.html ]]; then
-    mv -T "$stage/$file" "$state/contact.html"
-    continue
+    target="$template"
+  else
+    target="$root/$file"
   fi
-  if [[ -f "$root/$file" ]]; then
-    cmp -s "$stage/$file" "$root/$file" && continue
+  if [[ -f "$target" ]]; then
+    cmp -s "$stage/$file" "$target" && continue
     mkdir -p "$backup/$(dirname "$file")"
-    cp -pn "$root/$file" "$backup/$file"
+    cp -pn "$target" "$backup/$file"
   fi
-  mv -T "$stage/$file" "$root/$file"
+  mv -T "$stage/$file" "$target"
 done
 printf '%s\n' "$revision" > "$stage/published"
 mv -T "$stage/published" "$state/published"

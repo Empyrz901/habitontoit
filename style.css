@@ -155,3 +155,6 @@ html{scroll-behavior:auto}
 .cooling-options{margin:0 0 28px}
 .cooling-options article{padding:22px;border-top:2px solid var(--sun);background:var(--paper)}
 .cooling-options p{margin:12px 0 0}
+
+.credential-link .credential-title{text-decoration:underline;text-underline-offset:3px}
+.credential-link:hover{border-color:#365e46}

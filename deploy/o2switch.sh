@@ -83,6 +83,25 @@ for file in index.html style.css site.js manrope.woff2 contact/index.html contac
   [[ -s "$stage/$file" ]] || { echo "Fichier indispensable absent : $file" >&2; exit 1; }
 done
 if [[ "$branch" == main ]]; then
+  [[ ! -L "$root/.htaccess" ]] || exit 1
+  if [[ ! -f "$root/.htaccess" ]] || ! grep -q '# Habitontoit preview HTTPS' "$root/.htaccess"; then
+    cat > "$stage/.htaccess" <<'APACHE'
+# Habitontoit preview HTTPS
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://preview.habitontoit.fr%{REQUEST_URI} [R=308,L,NE]
+</IfModule>
+# End Habitontoit preview HTTPS
+
+APACHE
+    if [[ -f "$root/.htaccess" ]]; then
+      cat "$root/.htaccess" >> "$stage/.htaccess"
+    fi
+    chmod 644 "$stage/.htaccess"
+    files=(.htaccess "${files[@]}")
+  fi
   [[ ! -L "$root/contact" ]] || { echo "Dossier contact lié" >&2; exit 1; }
   if [[ ! -d "$root/contact" ]]; then
     (umask 022; mkdir "$root/contact")

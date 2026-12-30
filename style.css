@@ -55,6 +55,7 @@ aside div{gap:15px;justify-content:center;font-size:clamp(15px,1.24vw,20px);font
 aside div+div{border-left:1px solid #d6dddd;padding-left:4vw}
 aside span{max-width:20ch}
 aside small{display:block;font-weight:600;letter-spacing:normal;text-decoration:underline;text-underline-offset:2px}
+.audit-badge{display:flex;align-items:center;gap:6px;margin-top:8px;color:#365e46;font-size:14px;letter-spacing:normal}
 aside a:hover{text-decoration:underline}
 aside svg{width:36px;flex:none;stroke-width:1.5;color:#a56900}
 .label{font-size:16px;font-weight:750;gap:12px;margin-bottom:18px}

@@ -47,7 +47,8 @@ p{font-size:18px;max-width:520px;margin:0 0 32px}
 .quote:hover{background:#ffdc79}
 .slides{position:absolute;bottom:42px;right:var(--pad);gap:12px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
 .track{width:88px;background:#ffffff65;height:2px}
-.track div{width:33.33%;height:100%;background:var(--sun);transition:width .25s}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.track div{width:9.09%;height:100%;background:var(--sun);transition:width .25s}
 .slides button,figcaption button{border:1px solid #ffffffa6;border-radius:50%;width:48px;height:48px;font:25px/1 Arial}
 #back{margin-left:12px}
 aside{padding:36px var(--pad);border-bottom:1px solid #dae1e1}

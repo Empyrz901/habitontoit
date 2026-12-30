@@ -16,21 +16,6 @@ document.addEventListener('keydown', event => {
   }
 })
 
-const panoramas = ['accueil-panneaux-noirs', 'toiture-deux-pans', 'panneaux-solaires']
-let panoramaIndex = 0
-function changePanorama(step) {
-  panoramaIndex = (panoramaIndex + step + panoramas.length) % panoramas.length
-  const image = get('panorama')
-  const name = panoramas[panoramaIndex]
-  const widths = panoramaIndex === 0 ? [640, 1280] : [1280]
-  image.srcset = widths.map(w => 'images/' + name + '-' + w + '.webp ' + w + 'w').join(', ')
-  image.src = 'images/' + name + '-' + widths[widths.length - 1] + '.webp'
-  get('counter').textContent = String(panoramaIndex + 1).padStart(2, '0')
-  document.querySelector('.track div').style.width = (panoramaIndex + 1) * 100 / panoramas.length + '%'
-}
-get('back').onclick = () => changePanorama(-1)
-get('forward').onclick = () => changePanorama(1)
-
 const photos = [
   ['toiture-tuiles', 'Installation de 5 kWc'],
   ['panneaux-maison-enduit', 'Réalisation d’une installation de 9 kWc sur toiture'],
@@ -41,14 +26,46 @@ const photos = [
   ['onduleur', 'Onduleur centralisé Fronius avec une batterie de stockage de 5 kWh'],
   ['tableau', 'Tableau \u00e9lectrique']
 ]
+const coverPhoto = 'chantier-fourgon'
+const homePhotos = [
+  ['accueil-panneaux-noirs', photos.find(([file]) => file === coverPhoto)[1]],
+  ...photos.filter(([file]) => file !== coverPhoto),
+  ['panneaux-solaires', 'Panneaux photovoltaïques sur toiture'],
+  ['borne-recharge', 'Borne de recharge sur un pilier extérieur'],
+  ['coffret-electrique', 'Coffret électrique avec circuits repérés']
+]
+
+function setPhoto(image, file, description) {
+  image.srcset = [640, 1280].map(width => 'images/' + file + '-' + width + '.webp ' + width + 'w').join(', ')
+  image.src = 'images/' + file + '-1280.webp'
+  image.alt = description
+}
+
+let panoramaIndex = 0
+function updateHomeCounter() {
+  const number = panoramaIndex + 1
+  const total = homePhotos.length
+  get('counter').textContent = String(number).padStart(2, '0')
+  get('photo-total').textContent = String(total).padStart(2, '0')
+  get('photo-status').textContent = 'Photo ' + number + ' sur ' + total + '. ' + homePhotos[panoramaIndex][1]
+  document.querySelector('.track div').style.width = number * 100 / total + '%'
+}
+function changePanorama(step) {
+  panoramaIndex = (panoramaIndex + step + homePhotos.length) % homePhotos.length
+  const image = get('panorama')
+  image.fetchPriority = 'auto'
+  setPhoto(image, ...homePhotos[panoramaIndex])
+  updateHomeCounter()
+}
+updateHomeCounter()
+get('back').onclick = () => changePanorama(-1)
+get('forward').onclick = () => changePanorama(1)
+
 let current = 0
 function slide(step) {
   current = (current + step + photos.length) % photos.length
   const [file, description] = photos[current]
-  const image = get('photo')
-  image.srcset = [640, 1280].map(w => 'images/' + file + '-' + w + '.webp ' + w + 'w').join(', ')
-  image.src = 'images/' + file + '-1280.webp'
-  get('photo').alt = description
+  setPhoto(get('photo'), file, description)
   get('caption').textContent = description
 }
 get('prev').onclick = () => slide(-1)

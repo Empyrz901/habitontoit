@@ -116,7 +116,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
@@ -128,15 +128,16 @@
 </header>
 <main>
 <section id="accueil" tabindex="-1">
-  <img id="panorama" src="images/accueil-panneaux-noirs-1280.webp" srcset="images/accueil-panneaux-noirs-640.webp 640w, images/accueil-panneaux-noirs-1280.webp 1280w" sizes="100vw" width="1280" height="900" alt="" aria-hidden="true" fetchpriority="high">
+  <img id="panorama" src="images/accueil-panneaux-noirs-1280.webp" srcset="images/accueil-panneaux-noirs-640.webp 640w, images/accueil-panneaux-noirs-1280.webp 1280w" sizes="100vw" width="1280" height="900" alt="Installation de 12 kWc sur toiture en tuiles" fetchpriority="high">
   <div class="intro">
     <div class="location"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Artisan &#xe0; Serre-les-Sapins (25)</div>
     <h1>Panneaux solaires <br>&#xe0; Besan&#xe7;on</h1>
     <p>Produisez une partie de votre électricité et réduisez vos achats sur le réseau. Dans le Doubs, nous dimensionnons votre installation solaire de 3 à 36 kWc selon votre consommation et votre toiture.</p>
     <div class="actions"><button class="quote">Demander mon étude</button><a href="#realisations">Nos r&#xe9;alisations <span aria-hidden="true">&#x2192;</span></a></div>
   </div>
-  <div class="slides" role="group" aria-label="Photos de toitures">
-    <output id="counter">01</output><div class="track"><div></div></div>03
+  <div class="slides" role="group" aria-label="Photos de nos réalisations">
+    <span aria-hidden="true" id="counter">01</span><div class="track" aria-hidden="true"><div></div></div><span aria-hidden="true" id="photo-total">11</span>
+    <span id="photo-status" class="visually-hidden" role="status">Photo 1 sur 11. Installation de 12 kWc sur toiture en tuiles</span>
     <button id="back" aria-label="Photo pr&#xe9;c&#xe9;dente">&#x2190;</button>
     <button id="forward" aria-label="Photo suivante">&#x2192;</button>
   </div>
@@ -214,7 +215,7 @@
   </details>
   <a class="online-contact" href="contact/">Utiliser le formulaire en ligne</a>
 </dialog>
-<script src="site.js?v=18"></script>
+<script src="site.js?v=19"></script>
 </body>
 </html>
 

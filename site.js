@@ -25,7 +25,8 @@ const photos = [
   ['balcon', 'Installation photovoltaïque de 3 kWc (Besançon, 25000)'],
   ['onduleur', 'Onduleur centralisé Fronius et batterie de stockage de 5 kWh (Besançon, 25000)'],
   ['tableau', 'Tableau électrique (Quetigny, 21800)'],
-  ['batterie-montarlot', 'Batterie de 10 kWh et son chargeur pour une installation solaire de 3 kWc sur toiture (Montarlot-lès-Rioz, 70190)']
+  ['batterie-montarlot', 'Batterie de 10 kWh et son chargeur pour une installation solaire de 3 kWc sur toiture (Montarlot-lès-Rioz, 70190)'],
+  ['toiture-panneaux-noirs', 'Panneaux photovoltaïques noirs sur une toiture en tuiles']
 ]
 const coverPhoto = 'chantier-fourgon'
 const homePhotos = [

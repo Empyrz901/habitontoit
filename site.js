@@ -28,7 +28,8 @@ const photos = [
   ['batterie-montarlot', 'Batterie de 10 kWh et son chargeur pour une installation solaire de 3 kWc sur toiture (Montarlot-lès-Rioz, 70190)'],
   ['toiture-panneaux-noirs', 'Extension photovoltaïque de 4 kWc et pose d’une batterie de 10 kWh à Torpes (25320)'],
   ['stockage-aps', 'Installation photovoltaïque de 11 kWc sur toiture avec batterie de 10 kWh à La Bretenière (39700)'],
-  ['panneaux-toiture-terrasse', 'Installation de 8 kWc sur toiture plate à Besançon (25000)']
+  ['panneaux-toiture-terrasse', 'Installation de 8 kWc sur toiture plate à Besançon (25000)'],
+  ['panneaux-toit-gravillons', 'Panneaux photovoltaïques sur toiture plate gravillonnée']
 ]
 const coverPhoto = 'chantier-fourgon'
 const homePhotos = [

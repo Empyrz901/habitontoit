@@ -32,7 +32,7 @@ const homePhotos = [
   ...photos.filter(([file]) => file !== coverPhoto),
   ['panneaux-solaires', 'Installation photovoltaïque de 9 kWc sur toiture (Valdahon, 25800)'],
   ['borne-recharge', 'Borne de recharge sur un pilier extérieur (Vorges-les-Pins, 25320)'],
-  ['coffret-electrique', 'Coffret électrique avec circuits repérés (Bénus, 25410)']
+  ['coffret-electrique', 'Coffret électrique avec circuits repérés (Benusse, 25410)']
 ]
 
 function setPhoto(image, file, description) {

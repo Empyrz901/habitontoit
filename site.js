@@ -8,6 +8,20 @@ nav.onclick = () => {
   get('menu').setAttribute('aria-expanded', false)
 }
 
+const legacyContact = document.querySelector('dialog a[href$="/contact/"]:not(.online-contact)')
+legacyContact?.addEventListener('click', () => {
+  const project = ['solaire', 'borne', 'electricite'][get('project').selectedIndex]
+  try {
+    sessionStorage.setItem('habitontoit-project', JSON.stringify({
+      project,
+      town: get('town').value.trim(),
+      details: ''
+    }))
+  } catch {
+    // Continuer vers le formulaire si le stockage est indisponible.
+  }
+})
+
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && nav.classList.contains('open')) {
     nav.classList.remove('open')

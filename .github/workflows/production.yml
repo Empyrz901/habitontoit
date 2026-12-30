@@ -1,0 +1,15 @@
+name: Production
+on:
+  pull_request_target:
+    branches: [production]
+    types: [opened, synchronize, reopened, edited]
+permissions: {}
+jobs:
+  source:
+    name: production-source-main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require main from this repository
+        env:
+          ALLOWED: ${{ github.event.pull_request.head.ref == 'main' && github.event.pull_request.head.repo.id == github.event.repository.id }}
+        run: test "$ALLOWED" = true

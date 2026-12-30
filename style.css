@@ -54,7 +54,7 @@ aside{padding:36px var(--pad);border-bottom:1px solid #dae1e1}
 aside div{gap:15px;justify-content:center;font-size:clamp(15px,1.24vw,20px);font-weight:750;letter-spacing:-.025em}
 aside div+div{border-left:1px solid #d6dddd;padding-left:4vw}
 aside span{max-width:20ch}
-aside small{display:block;font-weight:600;letter-spacing:normal}
+aside small{display:block;font-weight:600;letter-spacing:normal;text-decoration:underline;text-underline-offset:2px}
 aside a:hover{text-decoration:underline}
 aside svg{width:36px;flex:none;stroke-width:1.5;color:#a56900}
 .label{font-size:16px;font-weight:750;gap:12px;margin-bottom:18px}

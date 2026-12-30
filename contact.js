@@ -66,6 +66,7 @@ async function sendFromPreview(fields) {
   if (!form.dataset.endpoint) throw new Error('Envoi indisponible sur cet hébergement')
   const response = await fetch(form.getAttribute('action'), {
     method: 'POST',
+    headers: { 'X-Habitontoit-Form': 'contact' },
     body: new URLSearchParams(fields),
     mode: 'same-origin',
     signal: AbortSignal.timeout(20000)

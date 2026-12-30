@@ -16,9 +16,19 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' && !$check) {
     header('Allow: POST');
     respond(405);
 }
-if (($_SERVER['HTTP_HOST'] ?? '') !== 'preview.habitontoit.fr'
-    || (!$check && ($_SERVER['HTTP_ORIGIN'] ?? '') !== 'https://preview.habitontoit.fr')) {
-    respond(403);
+if (strtolower($_SERVER['HTTP_HOST'] ?? '') !== 'preview.habitontoit.fr') {
+    respond(403, 'host');
+}
+if (!$check) {
+    // Un en-tête personnalisé impose un précontrôle CORS aux appels d'autres sites.
+    // Ce script n'autorise aucun appel CORS.
+    if (($_SERVER['HTTP_X_HABITONTOIT_FORM'] ?? '') !== 'contact') {
+        respond(403, 'form_header');
+    }
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    if ($origin !== '' && $origin !== 'null' && $origin !== 'https://preview.habitontoit.fr') {
+        respond(403, 'origin');
+    }
 }
 
 function field(string $key, int $limit): string {

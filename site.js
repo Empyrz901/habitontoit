@@ -69,6 +69,18 @@ if ('IntersectionObserver' in window) {
 }
 
 const dialog = document.querySelector('dialog')
+dialog.querySelector('a[href$="/contact/"]').addEventListener('click', () => {
+  const project = ['solaire', 'borne', 'electricite'][get('project').selectedIndex]
+  try {
+    sessionStorage.setItem('habitontoit-project', JSON.stringify({
+      project,
+      town: get('town').value.trim(),
+      details: ''
+    }))
+  } catch {
+    // Continuer vers le formulaire si le stockage est indisponible.
+  }
+})
 function prepare() {
   const town = get('town').value.trim()
   const location = town ? ' \u00e0 ' + town : ''

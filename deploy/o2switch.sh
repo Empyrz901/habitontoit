@@ -43,7 +43,13 @@ flock -n 9 || { status=$?; [[ $status == 1 ]] && exit 0; exit "$status"; }
 if [[ ${1:-} == --update ]]; then
   changes=$(git status --porcelain)
   [[ -z "$changes" ]] || { echo "Dépôt modifié sur le serveur" >&2; exit 1; }
+  previous=$(git rev-parse HEAD)
   git pull --quiet --ff-only --no-tags origin "$branch"
+  # Charger la nouvelle liste de fichiers dès le premier passage de la tâche.
+  if ! git diff --quiet "$previous" HEAD -- deploy/o2switch.sh; then
+    exec 9>&-
+    exec /bin/bash deploy/o2switch.sh
+  fi
 fi
 revision=$(git rev-parse --verify 'HEAD^{commit}')
 if [[ -f "$state/published" && $(cat "$state/published") == "$revision" ]]; then
@@ -57,6 +63,7 @@ files=()
 while IFS= read -r -d '' entry; do
   file=${entry#*$'\t'}
   case "$file" in
+    contact/index.html|contact.js|contact.css) ;;
     index.html|site.js|style.css|manrope.woff2|manrope-license.txt|robots.txt|sitemap-habitontoit.xml|llms.txt|apple-touch-icon.png|favicon.png|soleil.jpg|[1-8].jpg) ;;
     *) [[ "$file" =~ ^images/[a-zA-Z0-9_-]+\.(webp|jpg|png|avif)$ ]] || continue ;;
   esac
@@ -72,10 +79,14 @@ while IFS= read -r -d '' entry; do
   fi
 done < "$stage/manifest"
 
-for file in index.html style.css site.js manrope.woff2; do
+for file in index.html style.css site.js manrope.woff2 contact/index.html contact.js contact.css; do
   [[ -s "$stage/$file" ]] || { echo "Fichier indispensable absent : $file" >&2; exit 1; }
 done
 if [[ "$branch" == main ]]; then
+  [[ ! -L "$root/contact" ]] || { echo "Dossier contact lié" >&2; exit 1; }
+  if [[ ! -d "$root/contact" ]]; then
+    (umask 022; mkdir "$root/contact")
+  fi
   # Garder la prévisualisation accessible aux robots pour qu'ils lisent le noindex.
   sed -i '/<meta name="robots"/d; /<head>/a\<meta name="robots" content="noindex,follow">' "$stage/index.html"
   grep -q 'name="robots" content="noindex,follow"' "$stage/index.html"
@@ -89,6 +100,12 @@ fi
 # Préserver les fichiers remplacés en dehors de public_html. Publier l'accueil en dernier.
 backup="$state/backup-$revision"
 for file in "${files[@]}" index.html; do
+  # WordPress garde la route /contact/ et son formulaire Kadence en production.
+  # Son extension lit le modèle privé, sans créer de dossier public_html/contact.
+  if [[ "$branch" == production && "$file" == contact/index.html ]]; then
+    mv -T "$stage/$file" "$state/contact.html"
+    continue
+  fi
   if [[ -f "$root/$file" ]]; then
     cmp -s "$stage/$file" "$root/$file" && continue
     mkdir -p "$backup/$(dirname "$file")"

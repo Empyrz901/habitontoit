@@ -35,7 +35,7 @@ const photos = [
   ['panneaux-combeaufontaine', 'Installation de 3 kWc à Combeaufontaine (70120)'],
   ['panneaux-toiture-lucarne', 'Installation de 10 kWc à Pouilley-Français (25410)'],
   ['panneaux-maison-muret', 'Installation de 3 kWc à La Bretenière (39700)'],
-  ['onduleur-coffrets', 'Onduleur solaire et coffrets électriques muraux']
+  ['onduleur-coffrets', 'Onduleur centralisé avec stockage sur batterie de 31,5 kWh à Montmahoux (25270)']
 ]
 const coverPhoto = 'chantier-fourgon'
 const homePhotos = [

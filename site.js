@@ -20,12 +20,22 @@ const photos = [
   ['toiture-tuiles', 'Installation de 5 kWc (Quetigny, 21800)'],
   ['panneaux-maison-enduit', 'Installation de 9 kWc sur toiture (Moncey, 25870)'],
   ['chantier-fourgon', 'Installation de 12 kWc sur toiture en tuiles (Mercey-le-Grand, 25410)'],
-  ['toit-plat', 'Installation de 7 kWc sur toiture plate (Quetigny, 21800)'],
+  ['toit-plat', 'Installation photovoltaïque sur la Pharmacie les 3 Quartiers à Quetigny (21800)'],
   ['toiture-deux-pans', 'Installation de 9 kWc (Valdahon, 25800)'],
   ['balcon', 'Installation photovoltaïque de 3 kWc (Besançon, 25000)'],
   ['onduleur', 'Onduleur centralisé Fronius et batterie de stockage de 5 kWh (Besançon, 25000)'],
   ['tableau', 'Tableau électrique (Quetigny, 21800)'],
-  ['batterie-montarlot', 'Batterie de 10 kWh et son chargeur pour une installation solaire de 3 kWc sur toiture (Montarlot-lès-Rioz, 70190)']
+  ['batterie-montarlot', 'Batterie de 10 kWh et son chargeur pour une installation solaire de 3 kWc sur toiture (Montarlot-lès-Rioz, 70190)'],
+  ['toiture-panneaux-noirs', 'Extension photovoltaïque de 4 kWc et pose d’une batterie de 10 kWh à Torpes (25320)'],
+  ['stockage-aps', 'Installation photovoltaïque de 11 kWc sur toiture avec batterie de 10 kWh à La Bretenière (39700)'],
+  ['panneaux-toiture-terrasse', 'Installation de 8 kWc sur toiture plate à Besançon (25000)'],
+  ['panneaux-toit-gravillons', 'Installation de 9 kWc sur deux toitures à Dannemarie-sur-Crète (25410)'],
+  ['panneaux-maison-volets', 'Installation de 9 kWc à Torpes (25320)'],
+  ['panneaux-maison-orange', 'Installation de 7 kWc à Belleville-en-Beaujolais (69220)'],
+  ['panneaux-combeaufontaine', 'Installation de 3 kWc à Combeaufontaine (70120)'],
+  ['panneaux-toiture-lucarne', 'Installation de 10 kWc à Pouilley-Français (25410)'],
+  ['panneaux-maison-muret', 'Installation de 3 kWc à La Bretenière (39700)'],
+  ['onduleur-coffrets', 'Onduleur centralisé avec stockage sur batterie de 31,5 kWh à Montmahoux (25270)']
 ]
 const coverPhoto = 'chantier-fourgon'
 const homePhotos = [

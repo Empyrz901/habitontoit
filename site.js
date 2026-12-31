@@ -33,7 +33,8 @@ const photos = [
   ['panneaux-maison-volets', 'Installation de 9 kWc à Torpes (25320)'],
   ['panneaux-maison-orange', 'Installation de 7 kWc à Belleville-en-Beaujolais (69220)'],
   ['panneaux-combeaufontaine', 'Installation de 3 kWc à Combeaufontaine (70120)'],
-  ['panneaux-toiture-lucarne', 'Installation de 10 kWc à Pouilley-Français (25410)']
+  ['panneaux-toiture-lucarne', 'Installation de 10 kWc à Pouilley-Français (25410)'],
+  ['panneaux-maison-muret', 'Panneaux solaires noirs sur une toiture en tuiles rouges']
 ]
 const coverPhoto = 'chantier-fourgon'
 const homePhotos = [

@@ -20,7 +20,7 @@ const photos = [
   ['toiture-tuiles', 'Installation de 5 kWc (Quetigny, 21800)'],
   ['panneaux-maison-enduit', 'Installation de 9 kWc sur toiture (Moncey, 25870)'],
   ['chantier-fourgon', 'Installation de 12 kWc sur toiture en tuiles (Mercey-le-Grand, 25410)'],
-  ['toit-plat', 'Installation de 7 kWc sur toiture plate (Quetigny, 21800)'],
+  ['toit-plat', 'Installation photovoltaïque sur la Pharmacie les 3 Quartiers à Quetigny (21800)'],
   ['toiture-deux-pans', 'Installation de 9 kWc (Valdahon, 25800)'],
   ['balcon', 'Installation photovoltaïque de 3 kWc (Besançon, 25000)'],
   ['onduleur', 'Onduleur centralisé Fronius et batterie de stockage de 5 kWh (Besançon, 25000)'],

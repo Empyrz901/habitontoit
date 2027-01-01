@@ -161,3 +161,6 @@ html{scroll-behavior:auto}
 
 .project-examples{margin-top:42px}
 .project-examples ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px 24px;margin:18px 0 0;padding-left:22px}
+.borne-info{width:100%;margin-top:24px;display:flow-root}
+.borne-info h3{margin-top:0}
+.borne-info img{float:right;width:clamp(72px,24%,96px);aspect-ratio:auto;object-fit:contain;margin:0 0 12px 12px;border-radius:6px}

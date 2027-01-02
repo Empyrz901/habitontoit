@@ -164,3 +164,9 @@ html{scroll-behavior:auto}
 .borne-info{width:100%;margin-top:24px;display:flow-root}
 .borne-info h3{margin-top:0}
 .borne-info img{float:right;width:clamp(72px,24%,96px);aspect-ratio:auto;object-fit:contain;margin:0 0 12px 12px;border-radius:6px}
+.service-heading{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;margin:24px 0 14px}
+.service-heading h3{margin:0}
+.service-heading svg{flex:none;width:50px;height:50px}
+.solar-year{flex:0 0 clamp(80px,25%,106px);display:grid;gap:4px;text-align:center;color:#073d79;font-size:16px;line-height:1;letter-spacing:.08em}
+.solar-year img{aspect-ratio:auto;border-radius:0}
+.solar-year:hover{text-decoration:underline}
